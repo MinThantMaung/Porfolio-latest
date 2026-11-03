@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "./pages/layout/RootLayout";
-import Hero from "./features/Hero";
+import Home from "./pages/Home";
 
 export const router = createBrowserRouter([
   {
@@ -9,7 +9,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Hero />,
+        element: <Home />,
       },
     ],
   },
