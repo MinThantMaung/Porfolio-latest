@@ -55,7 +55,6 @@ export default function Footer() {
           <div className="flex flex-col gap-1">
             <p className="text-sm font-bold text-gray-900">
               Min Thant Maung
-              <span className="text-orange-500">.</span>
             </p>
 
             <p className="text-xs text-gray-500">

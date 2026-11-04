@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Header from "../Header";
 import Footer from "../Footer";
+import { Toaster } from "@/components/ui/sonner";
 
 function RootLayout() {
   return (
@@ -11,6 +12,7 @@ function RootLayout() {
       </main>
 
       <Footer />
+      <Toaster richColors position="top-right" />
     </div>
   );
 }

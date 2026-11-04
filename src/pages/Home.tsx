@@ -1,4 +1,5 @@
 import About from "@/features/About";
+import Contact from "@/features/Contact";
 import Experience from "@/features/Experience";
 import Hero from "@/features/Hero";
 import SelectedWork from "@/features/SelectedWork";
@@ -12,6 +13,7 @@ export default function Home() {
       <Experience />
       <About />
       <TechStack />
+      <Contact />
     </>
   );
 }
