@@ -76,45 +76,64 @@ export default function TechStack() {
         </div>
 
         {/* Core Skills */}
+
+        {/* Core Skills */}
         <div
           className="
-              mt-10 rounded-xl
-              border border-orange-900/5
-              bg-[#eee5d9]/70
-              px-6 py-7
-              transition-colors duration-300
-              sm:px-8
-              lg:mt-12 lg:px-10
-            "
+    mt-10 rounded-2xl
+    border border-orange-500/10
+    bg-white/50
+    px-6 py-7
+    shadow-sm shadow-orange-900/3
+    transition-all duration-300
+    hover:border-orange-500/20
+    sm:px-8
+    lg:mt-12 lg:px-10
+  "
         >
           <div
             className="
-              flex flex-col gap-6
-              lg:flex-row lg:items-center
-              lg:justify-between lg:gap-8
-            "
+      flex flex-col gap-5
+      lg:flex-row lg:items-center
+      lg:justify-between lg:gap-8
+    "
           >
-            <h3 className="shrink-0 text-base font-semibold text-foreground sm:text-lg">
-              Core skills
-            </h3>
+            {/* Title */}
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="h-5 w-1 rounded-full bg-orange-500" />
 
+              <h3 className="text-base font-semibold text-foreground sm:text-lg">
+                Core skills
+              </h3>
+            </div>
+
+            {/* Skills */}
             <div
               className="
-                flex flex-wrap items-center
-                gap-x-5 gap-y-4
-                lg:justify-end lg:gap-x-0
-              "
+        flex flex-wrap items-center
+        gap-2.5
+        lg:justify-end
+      "
             >
-              {coreSkills.map((skill, index) => (
-                <div key={skill} className="flex items-center gap-5 lg:gap-7">
-                  <span className="whitespace-nowrap text-sm text-foreground/65 sm:text-base">
-                    {skill}
-                  </span>
-
-                  {index !== coreSkills.length - 1 && (
-                    <span className="hidden h-5 w-px bg-foreground/15 lg:block lg:mr-7" />
-                  )}
-                </div>
+              {coreSkills.map((skill) => (
+                <span
+                  key={skill}
+                  className="
+            rounded-full
+            border border-orange-500/10
+            bg-[#faf6f1]
+            px-4 py-2
+            text-xs font-medium
+            text-foreground/75
+            transition-all duration-300
+            hover:border-orange-500/30
+            hover:bg-orange-500/5
+            hover:text-orange-600
+            sm:text-sm
+          "
+                >
+                  {skill}
+                </span>
               ))}
             </div>
           </div>

@@ -24,17 +24,19 @@ export default function Experience() {
           </h2>
         </div>
 
-        {/* Main Heading */}
+       {/* Main Heading */}
         <div className="mb-12 sm:mb-16">
           <h3 className="font-serif text-[clamp(2.8rem,5vw,5rem)] font-medium leading-[1.12] tracking-[-0.045em] text-foreground">
-            From mobile to
+            Experience &amp;
             <br className="sm:hidden" />{" "}
-            <span className="text-orange-500">full stack.</span>
+            <span className="text-orange-500">expertise</span>
           </h3>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/65 sm:text-lg">
-            A journey of building, learning, and growing across different
-            technologies and platforms.
+          <p className="mt-5 max-w-4xl text-base leading-relaxed text-foreground/65 sm:text-lg">
+            Building reliable, scalable, and user-focused software
+            solutions through hands-on experience across diverse
+            technologies. Committed to continuous improvement,
+            clean architecture, and delivering meaningful results.
           </p>
         </div>
 

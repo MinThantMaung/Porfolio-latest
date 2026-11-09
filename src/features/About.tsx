@@ -28,11 +28,11 @@ export default function About() {
             <h3 className="font-serif text-[clamp(2.8rem,5vw,5rem)] font-medium leading-[1.12] tracking-[-0.045em] text-foreground">
               Thoughtful
               <br />
-              interfaces<span className="text-orange-500">.</span>
+              interfaces
               <br />
               Solid
               <br className="hidden sm:block" />
-              foundations<span className="text-orange-500">.</span>
+              foundations
             </h3>
 
             {/* Accent line */}
