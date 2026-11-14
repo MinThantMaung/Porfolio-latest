@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, MoveUpRight } from "lucide-react";
 import { navLinks } from "@/constants/navigation";
@@ -7,6 +7,24 @@ import type { NavigationProps } from "@/type/navigation.types";
 
 export default function MobileNavigation({ downloadResume }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+useEffect(() => {
+  if (!isOpen) return;
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") {
+      setIsOpen(false);
+      toggleRef.current?.focus();
+    }
+  };
+
+  document.addEventListener("keydown", handleKeyDown);
+
+  return () => {
+    document.removeEventListener("keydown", handleKeyDown);
+  };
+}, [isOpen]);
 
   const handleClose = () => setIsOpen(false);
 

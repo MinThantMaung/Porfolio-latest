@@ -9,7 +9,7 @@ export const projects: Project[] = [
     title: "Recipe discovery platform",
     description:
       "Discover recipes, save favorites, and share reviews.",
-    image: "/images/recipe-project.png",
+    image: "/images/recipe-project.webp",
     technologies: [
       "React",
       "TypeScript",

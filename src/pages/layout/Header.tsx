@@ -1,12 +1,10 @@
+import { profile } from "@/constants/profile";
 import MainNavigation from "./MainNavigation";
-import MobileNavigation from "./MobileNavigatin";
+import MobileNavigation from "./MobileNavigation";
 
 export default function Header() {
-  const cvUrl =
-    "https://drive.google.com/file/d/1RHZ70hbNaDx6DMejMmldb9bcMn9blk55/view?usp=sharing";
-
   const downloadResume = () => {
-    window.open(cvUrl, "_blank", "noopener,noreferrer");
+    window.open(profile.cvUrl, "_blank", "noopener,noreferrer");
   };
 
   return (

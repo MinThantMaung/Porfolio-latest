@@ -2,11 +2,9 @@
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
+import { profile } from "@/constants/profile";
 
 export default function Hero() {
-  const cvUrl =
-    "https://drive.google.com/file/d/1RHZ70hbNaDx6DMejMmldb9bcMn9blk55/view?usp=sharing";
-
   return (
     <section
       id="home"
@@ -28,7 +26,7 @@ export default function Hero() {
           2xl:bg-position-[center_center]
         "
         style={{
-          backgroundImage: "url('/images/hero-bg.png')",
+          backgroundImage: "url('/images/hero-bg.webp')",
         }}
       />
 
@@ -207,7 +205,7 @@ export default function Hero() {
               nativeButton={false}
               render={
                 <a
-                  href={cvUrl}
+                  href={profile.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 />

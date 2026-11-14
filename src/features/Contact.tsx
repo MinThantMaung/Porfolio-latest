@@ -1,13 +1,10 @@
 
+import { profile } from "@/constants/profile";
 import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Contact() {
   const email = "minthantmg169@gmail.com";
-
-  const cvUrl =
-    "https://drive.google.com/file/d/1RHZ70hbNaDx6DMejMmldb9bcMn9blk55/view?usp=sharing";
-
   const githubUrl = "https://github.com/MinThantMaung";
   const linkedInUrl =
     "https://www.linkedin.com/in/min-thant-maung-2620411b3/";
@@ -83,7 +80,7 @@ export default function Contact() {
               <span className="hidden h-5 w-px bg-foreground/15 sm:block" />
 
               <a
-                href={cvUrl}
+                href={profile.cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 text-sm font-medium text-foreground/75 transition-colors duration-300 hover:text-orange-500"
