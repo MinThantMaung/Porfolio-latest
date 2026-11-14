@@ -1,5 +1,6 @@
 import { FaGithub } from "react-icons/fa";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { profile } from "@/constants/profile";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -25,7 +26,7 @@ export default function Footer() {
             </div>
 
             <a
-              href="https://github.com/MinThantMaung"
+              href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit my GitHub profile"
@@ -65,7 +66,7 @@ export default function Footer() {
           {/* Desktop Links */}
           <div className="flex items-center gap-6">
             <a
-              href="https://github.com/MinThantMaung"
+              href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit my GitHub profile"

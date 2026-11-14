@@ -4,12 +4,7 @@ import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Contact() {
-  const email = "minthantmg169@gmail.com";
-  const githubUrl = "https://github.com/MinThantMaung";
-  const linkedInUrl =
-    "https://www.linkedin.com/in/min-thant-maung-2620411b3/";
-
-  const emailUrl = `mailto:${email}?subject=${encodeURIComponent(
+  const emailUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
     "Portfolio Inquiry"
   )}`;
 
@@ -54,7 +49,7 @@ export default function Contact() {
             <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-5 sm:mt-12">
 
               <a
-                href={githubUrl}
+                href={profile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 text-sm font-medium text-foreground/75 transition-colors duration-300 hover:text-orange-500"
@@ -67,7 +62,7 @@ export default function Contact() {
               <span className="hidden h-5 w-px bg-foreground/15 sm:block" />
 
               <a
-                href={linkedInUrl}
+                href={profile.linkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 text-sm font-medium text-foreground/75 transition-colors duration-300 hover:text-orange-500"
@@ -123,7 +118,7 @@ export default function Contact() {
                 href={emailUrl}
                 className="group inline-flex max-w-full items-center gap-2 break-all text-base font-medium text-foreground transition-colors hover:text-orange-500 sm:text-lg"
               >
-                {email}
+                {profile.email}
                 <ArrowUpRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>

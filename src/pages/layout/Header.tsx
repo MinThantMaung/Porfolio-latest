@@ -12,7 +12,7 @@ export default function Header() {
       className="
         fixed inset-x-0 top-0 z-50
         border-b border-orange-950/5
-        bg-[#faf6f1]/85
+        bg-page/85
         backdrop-blur-xl
         transition-colors duration-300
       "

@@ -16,7 +16,7 @@ export const projects: Project[] = [
       "Express",
       "PostgreSQL",
     ],
-    demoUrl: "http://everyday-flavours.vercel.app/",
+    demoUrl: "https://everyday-flavours.vercel.app/",
     sourceUrl: "https://github.com/MinThantMaung/Food-recipe",
     features: [
       {

@@ -11,7 +11,7 @@ export default function Hero() {
       className="
         relative isolate flex min-h-svh
         items-center overflow-hidden
-        bg-[#faf6f1]
+        bg-page
       "
     >
       {/* Background Image */}
@@ -37,21 +37,21 @@ export default function Hero() {
           pointer-events-none absolute inset-0 -z-10
 
           bg-linear-to-b
-          from-[#faf6f1]/98
-          via-[#faf6f1]/94
-          to-[#faf6f1]/75
+          from-page/98
+          via-page/94
+          to-page/75
 
           sm:bg-linear-to-r
-          sm:from-[#faf6f1]/98
-          sm:via-[#faf6f1]/85
-          sm:to-[#faf6f1]/40
+          sm:from-page/98
+          sm:via-page/85
+          sm:to-page/40
 
-          lg:from-[#faf6f1]/98
-          lg:via-[#faf6f1]/65
+          lg:from-page/98
+          lg:via-page/65
           lg:to-transparent
 
-          xl:from-[#faf6f1]/95
-          xl:via-[#faf6f1]/40
+          xl:from-page/95
+          xl:via-page/40
           xl:to-transparent
         "
       />
@@ -63,7 +63,7 @@ export default function Hero() {
           pointer-events-none absolute inset-x-0 bottom-0
           -z-10 h-32
           bg-linear-to-t
-          from-[#faf6f1]/80
+          from-page/80
           to-transparent
         "
       />
@@ -248,7 +248,7 @@ export default function Hero() {
             "
           >
             <a
-              href="https://github.com/MinThantMaung"
+              href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="
@@ -272,7 +272,7 @@ export default function Hero() {
             <span className="h-4 w-px bg-foreground/20" />
 
             <a
-              href="https://www.linkedin.com/in/min-thant-maung-2620411b3/"
+              href={profile.linkedInUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="
