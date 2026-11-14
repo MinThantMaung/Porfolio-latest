@@ -19,8 +19,7 @@ export default function Header() {
         transition-colors duration-300
       "
     >
-      <nav
-        aria-label="Main navigation"
+      <div
         className="container mx-auto flex h-16 items-center px-4"
       >
         <MainNavigation downloadResume={downloadResume} />
@@ -28,7 +27,7 @@ export default function Header() {
         <div className="flex w-full items-center justify-between lg:hidden">
           <MobileNavigation downloadResume={downloadResume} />
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

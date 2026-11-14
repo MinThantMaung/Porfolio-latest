@@ -5,7 +5,7 @@ import { MoveUpRight } from "lucide-react";
 
 export default function MainNavigation({ downloadResume }: NavigationProps) {
   return (
-    <nav className="hidden w-full items-center justify-between lg:flex">
+    <nav className="hidden w-full items-center justify-between lg:flex" aria-label="Main navigation">
       <a href="#home" className="flex items-center gap-3">
         <span className="h-9 w-0.75 rounded-full bg-orange-400" />
         <span className="flex flex-col">
