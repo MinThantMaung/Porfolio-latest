@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
-import Header from "../Header";
 import { Toaster } from "@/components/ui/sonner";
+import Header from "./Header";
 
 function RootLayout() {
   return (

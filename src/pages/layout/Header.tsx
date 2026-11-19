@@ -4,7 +4,7 @@ import MobileNavigation from "./MobileNavigation";
 
 export default function Header() {
   const downloadResume = () => {
-    window.open(profile.cvUrl, "_blank", "noopener,noreferrer");
+    window.open("https://drive.google.com/file/d/1RHZ70hbNaDx6DMejMmldb9bcMn9blk55/view", "_blank", "noopener,noreferrer");
   };
 
   return (

@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu, X, FileUser } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
