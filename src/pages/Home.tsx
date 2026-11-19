@@ -30,7 +30,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-sm text-zinc-500">
+        <div className="flex items-center gap-2 text-sm text-zinc-300">
           <MapPin className="size-4" />
           <span>Japan</span>
         </div>
@@ -138,7 +138,7 @@ export default function Home() {
               </p>
             </div>
 
-            <span className="text-xs text-zinc-500">Oct 2024 — Present</span>
+            <span className="text-xs text-zinc-300">Oct 2024 — Present</span>
           </div>
 
           <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
@@ -151,7 +151,7 @@ export default function Home() {
               </p>
             </div>
 
-            <span className="text-xs text-zinc-500">Jan 2023 — Sep 2024</span>
+            <span className="text-xs text-zinc-300">Jan 2023 — Sep 2024</span>
           </div>
 
           <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
@@ -162,7 +162,7 @@ export default function Home() {
               <p className="text-sm text-zinc-400">Hex Creative</p>
             </div>
 
-            <span className="text-xs text-zinc-500">Jul 2020 — Dec 2022</span>
+            <span className="text-xs text-zinc-300">Jul 2020 — Dec 2022</span>
           </div>
         </div>
       </section>
@@ -174,7 +174,7 @@ export default function Home() {
 
           <Link
             to="/projects"
-            className="inline-flex items-center gap-1 text-xs text-zinc-500 transition-colors hover:text-emerald-400"
+            className="inline-flex items-center gap-1 text-xs text-zinc-300 transition-colors hover:text-emerald-400"
           >
             All projects
             <ArrowUpRight className="size-3.5" />
@@ -190,7 +190,7 @@ export default function Home() {
                     {project.title}
                   </h3>
 
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-zinc-300">
                     {project.subtitle} · {project.year}
                   </p>
                 </div>
@@ -201,7 +201,7 @@ export default function Home() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View ${project.title} demo`}
-                    className="text-zinc-500 transition-colors hover:text-emerald-400"
+                    className="text-zinc-300 transition-colors hover:text-emerald-400"
                   >
                     <ArrowUpRight className="size-4" />
                   </a>

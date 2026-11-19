@@ -12,7 +12,7 @@ export default function MainNavigation({
     "size-[18px] transition-colors duration-200";
 
   const iconLinkClass =
-    "flex items-center justify-center text-zinc-500 transition-colors duration-200 hover:text-zinc-100";
+    "flex items-center justify-center text-zinc-300 transition-colors duration-200 hover:text-zinc-100";
 
   return (
     <nav
@@ -39,7 +39,7 @@ export default function MainNavigation({
               `text-sm transition-colors duration-200 ${
                 isActive
                   ? "font-medium text-zinc-100"
-                  : "text-zinc-500 hover:text-zinc-200"
+                  : "text-zinc-300 hover:text-zinc-200"
               }`
             }
           >

@@ -7,7 +7,7 @@ export default function Stack() {
       {/* Header */}
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <Code2 className="size-6 text-zinc-500" />
+          <Code2 className="size-6 text-zinc-300" />
 
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
             Tech Stack
@@ -47,7 +47,7 @@ export default function Stack() {
                   >
                     {tech.name}
 
-                    <ArrowUpRight className="size-3 text-zinc-500 transition-colors group-hover:text-emerald-400" />
+                    <ArrowUpRight className="size-3 text-zinc-300 transition-colors group-hover:text-emerald-400" />
                   </a>
                 ) : (
                   <span

@@ -30,7 +30,7 @@ function ProjectEntry({
 
         <div className="flex items-center gap-2">
           {project.isPrivate && (
-            <span className="inline-flex items-center gap-1 text-xs text-zinc-500">
+            <span className="inline-flex items-center gap-1 text-xs text-zinc-300">
               <LockKeyhole className="size-3" />
               Private
             </span>
@@ -56,7 +56,7 @@ function ProjectEntry({
           {project.title}
         </h2>
 
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-zinc-300">
           {project.subtitle}
         </p>
       </div>
@@ -68,7 +68,7 @@ function ProjectEntry({
 
       {/* Technical highlights */}
       <div className="space-y-2">
-        <h3 className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+        <h3 className="text-xs font-medium uppercase tracking-wider text-zinc-300">
           Highlights
         </h3>
 
@@ -140,7 +140,7 @@ export default function Projects() {
       {/* Page introduction */}
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <FolderGit2 className="size-6 text-zinc-500" />
+          <FolderGit2 className="size-6 text-zinc-300" />
 
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
             Projects & Demos
@@ -173,7 +173,7 @@ export default function Projects() {
 
       {/* Footer note */}
       <section className="border-t border-zinc-800/60 pt-8">
-        <p className="text-sm leading-7 text-zinc-500">
+        <p className="text-sm leading-7 text-zinc-300">
           I'm always experimenting with new technologies
           and improving my existing projects. You can
           explore more of my work on{" "}
