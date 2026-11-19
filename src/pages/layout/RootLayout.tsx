@@ -1,23 +1,18 @@
 import { Outlet } from "react-router-dom";
-import Header from "./Header";
-import Footer from "./Footer";
+import Header from "../Header";
 import { Toaster } from "@/components/ui/sonner";
 
 function RootLayout() {
   return (
-    <div className={"flex flex-col bg-[#FAF9F6] min-h-dvh"}>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:p-3 focus:text-black"
-      >
-        Skip to content
-      </a>
+    <div className="portfolio-background flex min-h-dvh flex-col text-zinc-300">
       <Header />
-      <main id="main-content" tabIndex={-1} className="mt-16 flex-1">
+
+      <main className="mx-auto mt-16 w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 sm:py-16">
         <Outlet />
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
+
       <Toaster richColors position="top-right" />
     </div>
   );

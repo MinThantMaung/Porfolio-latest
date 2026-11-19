@@ -1,12 +1,12 @@
-import type { IconType } from "react-icons";
-
-type Technology = {
+export type Technology = {
   name: string;
-  icon: IconType;
-  color: string;
+  description?: string;
+  url?: string;
 };
 
-export type TechnologyGroup = {
-  category: string;
+export type TechCategory = {
+  id: string;
+  title: string;
+  description: string;
   technologies: Technology[];
 };

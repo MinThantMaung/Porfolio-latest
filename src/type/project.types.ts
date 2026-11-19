@@ -1,20 +1,16 @@
-import type { LucideIcon } from "lucide-react";
+export type ProjectStatus = "completed" | "in-progress";
 
-export type ProjectFeature = {
+export interface Project {
+  id: string;
   title: string;
+  subtitle: string;
   description: string;
-  icon: LucideIcon;
-  footer?: string;
-};
-
-export type Project = {
-  id: number;
-  category: string;
-  title: string;
-  description: string;
-  image: string;
+  year: string;
+  status: ProjectStatus;
   technologies: string[];
-  demoUrl: string;
-  sourceUrl: string;
-  features: ProjectFeature[];
-};
+  highlights: string[];
+  githubUrl?: string;
+  demoUrl?: string;
+  isPrivate?: boolean;
+  featured?: boolean;
+}

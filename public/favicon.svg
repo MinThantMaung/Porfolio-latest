@@ -1,18 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Min Thant Maung — monogram</title>
-  <desc id="desc">A custom angular M with a copper-orange folded right stroke, on a warm dark rounded square.</desc>
-  <defs>
-    <linearGradient id="background" x1="4" y1="3" x2="60" y2="63" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#372820"/>
-      <stop offset="1" stop-color="#171412"/>
-    </linearGradient>
-    <linearGradient id="orange" x1="37" y1="18" x2="54" y2="49" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFAC65"/>
-      <stop offset="1" stop-color="#F97316"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#background)"/>
-  <path d="M14 47V17h6l12 15 12-15h6v30h-7V28L32 41 21 28v19h-7Z" fill="#FFF4E6"/>
-  <path d="M44 17h6v30h-7V28l-7 8-4-4 12-15Z" fill="url(#orange)"/>
-  <path d="M14 51h36" stroke="#FA8230" stroke-width="2.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MTM signature favicon">
+  <title>MTM handwritten signature</title>
+  <rect width="64" height="64" rx="12" fill="#101114"/>
+  <g fill="none" stroke="#f6f5f2" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- flowing lower-case m -->
+    <path d="M5 43 C9 35 13 30 15 32 C17 34 12 41 14 41 C16 40 20 32 23 33 C26 34 20 42 23 42 C25 41 28 38 30 36"/>
+    <!-- signature cross-stroke t -->
+    <path d="M39 13 C37 21 34 31 32 39 C31 43 32 47 36 43"/>
+    <path d="M29 27 C36 26 43 26 50 27"/>
+    <!-- final m and flourish -->
+    <path d="M37 41 C41 32 44 32 45 34 C46 37 41 42 43 42 C46 40 48 33 51 34 C55 35 48 43 52 43 C55 42 58 39 60 37"/>
+  </g>
 </svg>

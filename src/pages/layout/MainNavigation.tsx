@@ -1,40 +1,93 @@
-import { Button } from "@/components/ui/button";
-import type { NavigationProps } from "@/type/navigation.types";
+
+import { NavLink } from "react-router-dom";
+import { FileUser } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { navLinks } from "@/constants/navigation";
-import { MoveUpRight } from "lucide-react";
+import type { NavigationProps } from "@/type/navigation.types";
 
-export default function MainNavigation({ downloadResume }: NavigationProps) {
+export default function MainNavigation({
+  downloadResume,
+}: NavigationProps) {
+  const iconClass =
+    "size-[18px] transition-colors duration-200";
+
+  const iconLinkClass =
+    "flex items-center justify-center text-zinc-500 transition-colors duration-200 hover:text-zinc-100";
+
   return (
-    <nav className="hidden w-full items-center justify-between lg:flex" aria-label="Main navigation">
-      <a href="#home" className="flex items-center gap-3">
-        <span className="h-9 w-0.75 rounded-full bg-orange-400" />
-        <span className="flex flex-col">
-          <span className="text-lg font-semibold tracking-tight text-gray-900">
-            Min Thant Maung
-          </span>
-        </span>
-      </a>
+    <nav
+      aria-label="Main navigation"
+      className="hidden w-full items-center justify-between lg:flex"
+    >
+      {/* Logo */}
+      <NavLink to="/" aria-label="Go to homepage">
+        <img
+          src="/mtm.gif"
+          alt="Min Thant Maung"
+          className="h-12 w-auto object-contain"
+        />
+      </NavLink>
 
-      <div className="flex items-center gap-12">
+      <div className="flex items-center gap-7">
+        {/* Page links */}
         {navLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            className="text-sm font-medium text-foreground/75 transition-colors duration-200 hover:text-orange-500"
+          <NavLink
+            key={link.href}
+            to={link.href}
+            end={link.href === "/"}
+            className={({ isActive }) =>
+              `text-sm transition-colors duration-200 ${
+                isActive
+                  ? "font-medium text-zinc-100"
+                  : "text-zinc-500 hover:text-zinc-200"
+              }`
+            }
           >
             {link.label}
-          </a>
+          </NavLink>
         ))}
-      </div>
 
-      <Button
-        variant="outline"
-        className="group rounded-lg border border-orange-500 bg-transparent px-5 text-sm font-medium text-orange-500 transition-colors duration-300 hover:cursor-pointer hover:bg-orange-500 hover:text-white"
-        onClick={downloadResume}
-      >
-        Resume
-        <MoveUpRight className="ml-1 size-4 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:translate-x-1" />
-      </Button>
+        {/* Divider */}
+        <span className="h-4 w-px bg-zinc-800" />
+
+        {/* Social icons */}
+        <div className="flex items-center gap-5">
+          {/* Resume */}
+          <button
+            type="button"
+            onClick={downloadResume}
+            aria-label="View resume"
+            title="Resume"
+            className={`${iconLinkClass} cursor-pointer`}
+          >
+            <FileUser className={iconClass} />
+          </button>
+
+          {/* GitHub */}
+          <a
+            href="https://github.com/MinThantMaung"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            className={iconLinkClass}
+          >
+            <FaGithub className={iconClass} />
+          </a>
+
+          {/* LinkedIn */}
+          <a
+            href="https://linkedin.com/in/min-thant-maung-2620411b3"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            className={iconLinkClass}
+          >
+            <FaLinkedin className={iconClass} />
+          </a>
+        </div>
+      </div>
     </nav>
   );
 }
