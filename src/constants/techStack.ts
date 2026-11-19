@@ -1,70 +1,82 @@
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
-  SiJavascript,
-  SiTypescript,
-  SiNodedotjs,
-  SiExpress,
-  SiKotlin,
-  SiMongodb,
-  SiPostgresql,
-  SiMysql,
-  SiPostman,
-  SiGit,
-  SiVercel
-} from "react-icons/si";
-import { FaJava, FaAws } from "react-icons/fa";
-import type { TechnologyGroup } from "@/type/techStack.types";
+import type { TechCategory, Technology } from "@/type/techStack.types";
 
-export const technologyGroups: TechnologyGroup[] = [
+export const techStack: TechCategory[] = [
   {
-    category: "Front-end",
+    id: "frontend",
+    title: "Frontend",
+    description:
+      "I enjoy building responsive, accessible, and interactive interfaces with modern web technologies.",
     technologies: [
-      { name: "React", icon: SiReact, color: "#61DAFB" },
-      { name: "Next.js", icon: SiNextdotjs, color: "#111111" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      { name: "React", url: "https://react.dev" },
+      { name: "TypeScript", url: "https://www.typescriptlang.org" },
+      { name: "JavaScript", url: "https://www.javascript.com/" },
+      { name: "HTML & CSS" },
+      { name: "Tailwind CSS", url: "https://tailwindcss.com" },
+      { name: "shadcn/ui", url: "https://ui.shadcn.com/" },
+      { name: "Zustand", url: "https://zustand.docs.pmnd.rs/" },
+      { name: "TanStack Query", url: "https://tanstack.com/query/latest" },
+      { name: "React Router" , url: "https://reactrouter.com/"},
     ],
   },
   {
-    category: "Back-end",
+    id: "backend",
+    title: "Backend",
+    description:
+      "I build RESTful APIs, authentication systems, and server-side application logic.",
     technologies: [
-      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
-      { name: "Express.js", icon: SiExpress, color: "#555555" },
-      { name: "Java", icon: FaJava, color: "#E76F00" },
-      { name: "Kotlin", icon: SiKotlin, color: "#7F52FF" },
+      { name: "Node.js", url: "https://nodejs.org" },
+      { name: "Express.js", url: "https://expressjs.com/" },
+      { name: "TypeScript" ,url: "https://www.typescriptlang.org/"},
+      { name: "Prisma ORM" , url: "https://www.prisma.io/"},
+      { name: "JWT Authentication", url:"https://www.jwt.io/"  },
+      { name: "REST APIs" }
     ],
   },
   {
-    category: "Databases",
+    id: "database",
+    title: "Database & Caching",
+    description:
+      "I work with relational databases, data modeling, queries, and caching strategies.",
     technologies: [
-      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
-      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
-      { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+      { name: "PostgreSQL", url: "https://www.postgresql.org/" },
+      { name: "MySQL", url: "https://www.mysql.com/" },
+      { name: "Microsoft SQL Server", url:"https://www.microsoft.com/en/sql-server" },
+      { name: "Redis", url: "https://redis.io/" },
     ],
   },
   {
-    category: "Development tools",
+    id: "cloud",
+    title: "Cloud & Deployment",
+    description:
+      "I deploy and maintain applications using cloud platforms and hosting services.",
     technologies: [
-      { name: "Postman", icon: SiPostman, color: "#FF6C37" },
-      { name: "Git", icon: SiGit, color: "#F05032" }
+      { name: "AWS S3", url: "https://aws.amazon.com/" },
+      { name: "Amazon CloudFront", url: "https://aws.amazon.com/" },
+      { name: "Vercel", url: "https://vercel.com/" },
+      { name: "Render", url: "https://render.com/" },
+      { name: "Neon", url: "https://neon.com/" },
     ],
   },
   {
-    category: "Cloud & deployment",
+    id: "tools",
+    title: "Tools & Workflow",
+    description:
+      "The tools I use for version control, development, testing, and debugging.",
     technologies: [
-      { name: "AWS", icon: FaAws, color: "#FF9900" },
-      { name: "Vercel", icon: SiVercel, color: "#111111" },
+      { name: "Git" , url: "https://git-scm.com/" },
+      { name: "GitHub", url: "https://github.com/" },
+      { name: "VS Code" , url: "https://code.visualstudio.com/"},
+      { name: "Postman" , url: "https://www.postman.com/" },
+      { name: "Vitest", url: "https://vitest.dev/" },
+      { name: "Figma", url: "https://www.figma.com" },
     ],
   },
 ];
 
-export const coreSkills = [
-  "Responsive UI",
-  "API integration",
-  "Authentication",
-  "Database design",
-  "Testing",
+export const currentlyLearning: Technology[] = [
+  { name: "Docker" },
+  { name: "AWS" },
+  { name: "Terraform" },
+  { name: "System Design" },
+  { name: "Automated Testing" },
 ];
