@@ -220,3 +220,14 @@ html {
     transparent 95%
   );
 }
+
+html {
+  background-color: #09090b;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: #09090b;
+}
