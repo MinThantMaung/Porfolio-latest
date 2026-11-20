@@ -1,0 +1,98 @@
+{
+  "navigation": {
+    "home": "Home",
+    "stack": "Stack",
+    "projects": "Projects",
+    "resume": "Resume"
+  },
+  "home": {
+    "introduction": "Hey! I'm Min, a full-stack software engineer based in Japan. I enjoy building useful applications, exploring new technologies, and solving challenging problems.",
+    "location": "Japan",
+    "currently": {
+      "title": "Currently",
+      "workingWith": "Working with",
+      "exploring": "Exploring",
+      "workDescription": "Working as a software engineer at <company>Global Innovation Consulting</company>, contributing to full-stack web applications and technical development."
+    },
+    "about": {
+      "title": "A little about me",
+      "paragraph1": "My journey into software development started with Android applications in 2020. Over time, my interests shifted toward web development, where I discovered how much I enjoy working across both frontend and backend systems.",
+      "paragraph2": "Today, I primarily build applications using React, TypeScript, Node.js, and PostgreSQL. I like understanding how different parts of a system connect, from designing interfaces to developing APIs and working with databases.",
+      "paragraph3": "I'm particularly interested in writing maintainable code, improving application architecture, and learning technologies that help me become a better engineer.",
+      "explore": "You can explore more about my <stack>tech stack</stack> or check out the <projects>projects I've built</projects>."
+    },
+    "experience": {
+      "title": "Experience",
+      "systemEngineer": "System Engineer",
+      "webDeveloper": "Web Developer",
+      "androidDeveloper": "Android Developer",
+      "japan": "Japan",
+      "myanmar": "Myanmar",
+      "period1": "Oct 2024 — Present",
+      "period2": "Jan 2023 — Sep 2024",
+      "period3": "Jul 2020 — Dec 2022"
+    },
+    "selectedWork": {
+      "title": "Selected Work",
+      "allProjects": "All projects",
+      "viewDemo": "View {{title}} demo"
+    },
+    "beyondCoding": {
+      "title": "Beyond coding",
+      "paragraph1": "Outside of programming, I enjoy traveling, photography, and gaming. I especially love capturing moments through photography because they become memories I can look back on years later.",
+      "paragraph2": "I believe growth comes from challenging ourselves, staying curious, and continuously exploring new ideas."
+    },
+    "contact": {
+      "title": "Find me on",
+      "email": "Email"
+    }
+  },
+  "stack": {
+    "title": "Tech Stack",
+    "description": "A collection of technologies, frameworks, and tools I use to build software. I'm always exploring new approaches to improve how I design, develop, and maintain applications.",
+    "exploring": {
+      "title": "Currently Exploring",
+      "description": "Technologies and engineering concepts I'm actively learning to expand my understanding of software development and infrastructure."
+    },
+    "approach": {
+      "title": "My Approach",
+      "paragraph1": "I believe choosing the right technology is just as important as knowing how to use it. I prefer tools that help create maintainable, scalable, and understandable applications.",
+      "paragraph2": "Rather than focusing only on frameworks, I enjoy understanding the concepts behind them — from application architecture and database design to performance, security, and testing."
+    },
+    "categories": {
+      "frontend": {
+        "title": "Frontend",
+        "description": "I enjoy building responsive, accessible, and interactive interfaces with modern web technologies."
+      },
+      "backend": {
+        "title": "Backend",
+        "description": "I build RESTful APIs, authentication systems, and server-side application logic."
+      },
+      "database": {
+        "title": "Database & Caching",
+        "description": "I work with relational databases, data modeling, queries, and caching strategies."
+      },
+      "cloud": {
+        "title": "Cloud & Deployment",
+        "description": "I deploy and maintain applications using cloud platforms and hosting services."
+      },
+      "tools": {
+        "title": "Tools & Workflow",
+        "description": "The tools I use for version control, development, testing, and debugging."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projects & Demos",
+    "description": "A collection of things I've built, contributed to, and experimented with. Each project represents something I've learned about software development, architecture, or solving real-world problems.",
+    "private": "Private",
+    "status": {
+      "completed": "Completed",
+      "inProgress": "In progress"
+    },
+    "highlights": "Highlights",
+    "source": "Source",
+    "liveDemo": "Live Demo",
+    "footer": "I'm always experimenting with new technologies and improving my existing projects. You can explore more of my work on <github>GitHub<externalLink></externalLink></github>."
+  }
+}

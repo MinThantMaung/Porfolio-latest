@@ -1,34 +1,35 @@
-
 import { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Menu, X, FileUser } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 
 import { navLinks } from "@/constants/navigation";
 import type { NavigationProps } from "@/type/navigation.types";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
-export default function MobileNavigation({
-  downloadResume,
-}: NavigationProps) {
+export default function MobileNavigation({ downloadResume }: NavigationProps) {
+  const { t } = useTranslation();
+
   const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-useEffect(() => {
-  if (!isOpen) return;
+  useEffect(() => {
+    if (!isOpen) return;
 
-  const handleKeyDown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") {
-      setIsOpen(false);
-      toggleRef.current?.focus();
-    }
-  };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
 
-  document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
 
-  return () => {
-    document.removeEventListener("keydown", handleKeyDown);
-  };
-}, [isOpen]);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   const handleClose = () => setIsOpen(false);
 
@@ -44,35 +45,28 @@ useEffect(() => {
     <div className="w-full lg:hidden">
       {/* Mobile header */}
       <div className="flex h-16 items-center justify-between">
-        <NavLink
-          to="/"
-          aria-label="Go to homepage"
-          onClick={handleClose}
-        >
+        <Link to="/" aria-label={t("navigation.home")} onClick={handleClose}>
           <img
             src="/mtm.gif"
             alt="Min Thant Maung"
             className="h-12 w-auto object-contain"
           />
-        </NavLink>
+        </Link>
 
         <button
+          ref={toggleRef}
           type="button"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           onClick={() => setIsOpen((prev) => !prev)}
           className="cursor-pointer rounded-md p-2 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
         >
-          {isOpen ? (
-            <X className="size-5" />
-          ) : (
-            <Menu className="size-5" />
-          )}
+          {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
 
-      {/* Dropdown menu */}
+      {/* Mobile dropdown */}
       {isOpen && (
         <div
           id="mobile-menu"
@@ -82,7 +76,7 @@ useEffect(() => {
             aria-label="Mobile navigation"
             className="mx-auto flex max-w-2xl flex-col gap-1 border-t border-zinc-800 pt-4"
           >
-            {/* Page navigation */}
+            {/* Navigation links */}
             {navLinks.map((link) => (
               <NavLink
                 key={link.href}
@@ -97,48 +91,52 @@ useEffect(() => {
                   }`
                 }
               >
-                {link.label}
+                {t(link.label)}
               </NavLink>
             ))}
 
-            {/* Social links */}
-            <div className="mt-4 flex items-center gap-3 border-t border-zinc-800 pt-4">
-              {/* Resume */}
-              <button
-                type="button"
-                onClick={handleDownload}
-                aria-label="View resume"
-                title="Resume"
-                className={`${iconLinkClass} cursor-pointer`}
-              >
-                <FileUser className="size-5" />
-              </button>
+            {/* Footer: Social links + Language */}
+            <div className="mt-4 flex items-center justify-between gap-3 border-t border-zinc-800 pt-4">
+              <div className="flex items-center gap-3">
+                {/* Resume */}
+                <button
+                  type="button"
+                  onClick={handleDownload}
+                  aria-label={t("navigation.resume")}
+                  title={t("navigation.resume")}
+                  className={`${iconLinkClass} cursor-pointer`}
+                >
+                  <FileUser className="size-5" />
+                </button>
 
-              {/* GitHub */}
-              <a
-                href="https://github.com/MinThantMaung"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                title="GitHub"
-                onClick={handleClose}
-                className={iconLinkClass}
-              >
-                <FaGithub className="size-5" />
-              </a>
+                {/* GitHub */}
+                <a
+                  href="https://github.com/MinThantMaung"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  onClick={handleClose}
+                  className={iconLinkClass}
+                >
+                  <FaGithub className="size-5" />
+                </a>
 
-              {/* LinkedIn */}
-              <a
-                href="https://linkedin.com/in/min-thant-maung-2620411b3"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-                onClick={handleClose}
-                className={iconLinkClass}
-              >
-                <FaLinkedin className="size-5" />
-              </a>
+                {/* LinkedIn */}
+                <a
+                  href="https://linkedin.com/in/min-thant-maung-2620411b3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  onClick={handleClose}
+                  className={iconLinkClass}
+                >
+                  <FaLinkedin className="size-5" />
+                </a>
+              </div>
+
+              <LanguageSwitcher onLanguageChange={handleClose} />
             </div>
           </nav>
         </div>

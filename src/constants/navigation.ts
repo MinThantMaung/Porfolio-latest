@@ -1,14 +1,14 @@
 export const navLinks = [
   {
-    label: "Home",
+    label: "navigation.home",
     href: "/",
   },
   {
-    label: "Stack",
+    label: "navigation.stack",
     href: "/stack",
   },
   {
-    label: "Projects",
+    label: "navigation.projects",
     href: "/projects",
   },
 ];

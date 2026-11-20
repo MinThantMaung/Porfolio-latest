@@ -1,7 +1,9 @@
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { techStack, currentlyLearning } from "@/constants/techStack";
+import { useTranslation } from "react-i18next";
 
 export default function Stack() {
+  const { t } = useTranslation();
   return (
     <div className="mx-auto w-full max-w-2xl space-y-12 pb-16">
       {/* Header */}
@@ -10,14 +12,12 @@ export default function Stack() {
           <Code2 className="size-6 text-zinc-500" />
 
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
-            Tech Stack
+            {t("stack.title")}
           </h1>
         </div>
 
         <p className="text-sm leading-7 text-zinc-400 sm:text-base">
-          A collection of technologies, frameworks, and tools I use to build
-          software. I'm always exploring new approaches to improve how I design,
-          develop, and maintain applications.
+          {t("stack.description")}
         </p>
       </section>
 
@@ -27,11 +27,15 @@ export default function Stack() {
           <section key={category.id} className="space-y-4">
             <div className="space-y-2">
               <h2 className="text-lg font-medium text-zinc-200">
-                {category.title}
+                {t(`stack.categories.${category.id}.title`, {
+                  defaultValue: category.title,
+                })}
               </h2>
 
               <p className="text-sm leading-7 text-zinc-400">
-                {category.description}
+                {t(`stack.categories.${category.id}.description`, {
+                  defaultValue: category.description,
+                })}
               </p>
             </div>
 
@@ -67,12 +71,11 @@ export default function Stack() {
       <section className="space-y-4 border-t border-zinc-800/60 pt-8">
         <div className="space-y-2">
           <h2 className="text-lg font-medium text-zinc-200">
-            Currently Exploring
+            {t("stack.exploring.title")}
           </h2>
 
           <p className="text-sm leading-7 text-zinc-400">
-            Technologies and engineering concepts I'm actively learning to
-            expand my understanding of software development and infrastructure.
+            {t("stack.exploring.description")}
           </p>
         </div>
 
@@ -90,20 +93,14 @@ export default function Stack() {
 
       {/* Engineering approach */}
       <section className="space-y-4 border-t border-zinc-800/60 pt-8">
-        <h2 className="text-lg font-medium text-zinc-200">My Approach</h2>
+        <h2 className="text-lg font-medium text-zinc-200">
+          {t("stack.approach.title")}
+        </h2>
 
         <div className="space-y-4 text-sm leading-7 text-zinc-400 sm:text-[15px]">
-          <p>
-            I believe choosing the right technology is just as important as
-            knowing how to use it. I prefer tools that help create maintainable,
-            scalable, and understandable applications.
-          </p>
+          <p>{t("stack.approach.paragraph1")}</p>
 
-          <p>
-            Rather than focusing only on frameworks, I enjoy understanding the
-            concepts behind them — from application architecture and database
-            design to performance, security, and testing.
-          </p>
+          <p>{t("stack.approach.paragraph2")}</p>
         </div>
       </section>
     </div>

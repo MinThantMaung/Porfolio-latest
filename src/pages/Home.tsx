@@ -1,5 +1,6 @@
 import { featuredProjects } from "@/constants/projects";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
@@ -14,6 +15,7 @@ const currentStack = [
 const exploring = ["Vitest", "Docker", "AWS", "System Design"];
 
 export default function Home() {
+  const { t } = useTranslation();
   return (
     <div className="mx-auto w-full max-w-2xl space-y-12 pb-16">
       {/* Introduction */}
@@ -24,34 +26,34 @@ export default function Home() {
           </h1>
 
           <p className="text-sm leading-7 text-zinc-400 sm:text-base">
-            Hey! I'm Min, a full-stack software engineer based in Japan. I enjoy
-            building useful applications, exploring new technologies, and
-            solving challenging problems.
+            {t("home.introduction")}
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-sm text-zinc-500">
           <MapPin className="size-4" />
-          <span>Japan</span>
+          <span>{t("home.location")}</span>
         </div>
       </section>
 
       {/* Currently */}
       <section className="space-y-4">
-        <h2 className="text-lg font-medium text-zinc-200">Currently</h2>
+        <h2 className="text-lg font-medium text-zinc-200">
+          {t("home.currently.title")}
+        </h2>
 
         <div className="space-y-2 text-sm leading-7 text-zinc-400">
           <p>
-            Working as a software engineer at{" "}
-            <span className="font-medium text-zinc-200">
-              Global Innovation Consulting
-            </span>
-            , contributing to full-stack web applications and technical
-            development.
+            <Trans
+              i18nKey="home.currently.workDescription"
+              components={{
+                company: <span className="font-medium text-zinc-200" />,
+              }}
+            />
           </p>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span>Working with</span>
+            <span>{t("home.currently.workingWith")}</span>
 
             {currentStack.map((tech) => (
               <span
@@ -64,7 +66,7 @@ export default function Home() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span>Exploring</span>
+            <span>{t("home.currently.exploring")}</span>
 
             {exploring.map((tech) => (
               <span
@@ -80,89 +82,87 @@ export default function Home() {
 
       {/* About */}
       <section className="space-y-4">
-        <h2 className="text-lg font-medium text-zinc-200">A little about me</h2>
+        <h2 className="text-lg font-medium text-zinc-200">
+          {t("home.about.title")}
+        </h2>
 
         <div className="space-y-4 text-sm leading-7 text-zinc-400 sm:text-[15px]">
-          <p>
-            My journey into software development started with Android
-            applications in 2020. Over time, my interests shifted toward web
-            development, where I discovered how much I enjoy working across both
-            frontend and backend systems.
-          </p>
+          <p>{t("home.about.paragraph1")}</p>
+
+          <p>{t("home.about.paragraph2")}</p>
+
+          <p>{t("home.about.paragraph3")}</p>
 
           <p>
-            Today, I primarily build applications using React, TypeScript,
-            Node.js, and PostgreSQL. I like understanding how different parts of
-            a system connect, from designing interfaces to developing APIs and
-            working with databases.
-          </p>
-
-          <p>
-            I'm particularly interested in writing maintainable code, improving
-            application architecture, and learning technologies that help me
-            become a better engineer.
-          </p>
-
-          <p>
-            You can explore more about my{" "}
-            <Link
-              to="/stack"
-              className="font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-emerald-400"
-            >
-              tech stack
-            </Link>{" "}
-            or check out the{" "}
-            <Link
-              to="/projects"
-              className="font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-emerald-400"
-            >
-              projects I've built
-            </Link>
-            .
+            <Trans
+              i18nKey="home.about.explore"
+              components={{
+                stack: (
+                  <Link
+                    to="/stack"
+                    className="font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-emerald-400"
+                  />
+                ),
+                projects: (
+                  <Link
+                    to="/projects"
+                    className="font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-emerald-400"
+                  />
+                ),
+              }}
+            />
           </p>
         </div>
       </section>
 
       {/* Experience */}
       <section className="space-y-5">
-        <h2 className="text-lg font-medium text-zinc-200">Experience</h2>
+        <h2 className="text-lg font-medium text-zinc-200">
+          {t("home.experience.title")}
+        </h2>
 
         <div className="space-y-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
             <div>
               <h3 className="text-sm font-medium text-zinc-200">
-                System Engineer
+                {t("home.experience.systemEngineer")}
               </h3>
               <p className="text-sm text-zinc-400">
-                Global Innovation Consulting · Japan
+                Global Innovation Consulting · {t("home.experience.japan")}
               </p>
             </div>
 
-            <span className="text-xs text-zinc-500">Oct 2024 — Present</span>
+            <span className="text-xs text-zinc-500">
+              {t("home.experience.period1")}
+            </span>
           </div>
 
           <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
             <div>
               <h3 className="text-sm font-medium text-zinc-200">
-                Web Developer
+                {t("home.experience.webDeveloper")}
               </h3>
               <p className="text-sm text-zinc-400">
-                Global Innovation Consulting · Myanmar
+                Global Innovation Consulting · {t("home.experience.myanmar")}
               </p>
             </div>
 
-            <span className="text-xs text-zinc-500">Jan 2023 — Sep 2024</span>
+            <span className="text-xs text-zinc-500">
+              {t("home.experience.period2")}
+            </span>
           </div>
 
           <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
             <div>
               <h3 className="text-sm font-medium text-zinc-200">
-                Android Developer
+                {t("home.experience.androidDeveloper")}
               </h3>
               <p className="text-sm text-zinc-400">Hex Creative</p>
             </div>
 
-            <span className="text-xs text-zinc-500">Jul 2020 — Dec 2022</span>
+            <span className="text-xs text-zinc-500">
+              {t("home.experience.period3")}
+            </span>
           </div>
         </div>
       </section>
@@ -170,13 +170,15 @@ export default function Home() {
       {/* Selected Work */}
       <section className="space-y-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-medium text-zinc-200">Selected Work</h2>
+          <h2 className="text-lg font-medium text-zinc-200">
+            {t("home.selectedWork.title")}
+          </h2>
 
           <Link
             to="/projects"
             className="inline-flex items-center gap-1 text-xs text-zinc-500 transition-colors hover:text-emerald-400"
           >
-            All projects
+            {t("home.selectedWork.allProjects")}
             <ArrowUpRight className="size-3.5" />
           </Link>
         </div>
@@ -187,11 +189,16 @@ export default function Home() {
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
                   <h3 className="text-sm font-medium text-zinc-200">
-                    {project.title}
+                    {t(`projectData.${project.id}.title`, {
+                      defaultValue: project.title,
+                    })}
                   </h3>
 
                   <p className="text-xs text-zinc-500">
-                    {project.subtitle} · {project.year}
+                    {t(`projectData.${project.id}.subtitle`, {
+                      defaultValue: project.subtitle,
+                    })}{" "}
+                    · {project.year}
                   </p>
                 </div>
 
@@ -200,7 +207,11 @@ export default function Home() {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`View ${project.title} demo`}
+                    aria-label={t("home.selectedWork.viewDemo", {
+                      title: t(`projectData.${project.id}.title`, {
+                        defaultValue: project.title,
+                      }),
+                    })}
                     className="text-zinc-500 transition-colors hover:text-emerald-400"
                   >
                     <ArrowUpRight className="size-4" />
@@ -209,7 +220,9 @@ export default function Home() {
               </div>
 
               <p className="text-sm leading-6 text-zinc-400">
-                {project.description}
+                {t(`projectData.${project.id}.description`, {
+                  defaultValue: project.description,
+                })}
               </p>
 
               <div className="flex flex-wrap gap-2 pt-1">
@@ -229,25 +242,21 @@ export default function Home() {
 
       {/* Beyond coding */}
       <section className="space-y-4">
-        <h2 className="text-lg font-medium text-zinc-200">Beyond coding</h2>
+        <h2 className="text-lg font-medium text-zinc-200">
+          {t("home.beyondCoding.title")}
+        </h2>
 
         <div className="space-y-4 text-sm leading-7 text-zinc-400 sm:text-[15px]">
-          <p>
-            Outside of programming, I enjoy traveling, photography, and gaming.
-            I especially love capturing moments through photography because they
-            become memories I can look back on years later.
-          </p>
-
-          <p>
-            I believe growth comes from challenging ourselves, staying curious,
-            and continuously exploring new ideas.
-          </p>
+          <p>{t("home.beyondCoding.paragraph1")}</p>
+          <p>{t("home.beyondCoding.paragraph2")}</p>
         </div>
       </section>
 
       {/* Contact */}
       <section className="space-y-4">
-        <h2 className="text-lg font-medium text-zinc-200">Find me on</h2>
+        <h2 className="text-lg font-medium text-zinc-200">
+          {t("home.contact.title")}
+        </h2>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           {/* GitHub */}
@@ -280,7 +289,7 @@ export default function Home() {
             className="inline-flex items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-emerald-400"
           >
             <Mail className="size-4" />
-            Email
+            {t("home.contact.email")}
             <ArrowUpRight className="size-3" />
           </a>
         </div>

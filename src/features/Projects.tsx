@@ -1,23 +1,17 @@
-
-import {
-  ArrowUpRight,
-  FolderGit2,
-  LockKeyhole,
-} from "lucide-react";
+import { ArrowUpRight, FolderGit2, LockKeyhole } from "lucide-react";
 
 import { projects } from "@/constants/projects";
 import type { Project } from "@/type/project.types";
 import { FaGithub } from "react-icons/fa";
+import { Trans, useTranslation } from "react-i18next";
 
 type ProjectEntryProps = {
   project: Project;
   index: number;
 };
 
-function ProjectEntry({
-  project,
-  index,
-}: ProjectEntryProps) {
+function ProjectEntry({ project, index }: ProjectEntryProps) {
+  const { t } = useTranslation();
   return (
     <article className="group space-y-4">
       {/* Project number and year */}
@@ -32,7 +26,7 @@ function ProjectEntry({
           {project.isPrivate && (
             <span className="inline-flex items-center gap-1 text-xs text-zinc-500">
               <LockKeyhole className="size-3" />
-              Private
+              {t("projects.private")}
             </span>
           )}
 
@@ -44,8 +38,8 @@ function ProjectEntry({
             }`}
           >
             {project.status === "completed"
-              ? "Completed"
-              : "In progress"}
+              ? t("projects.status.completed")
+              : t("projects.status.inProgress")}
           </span>
         </div>
       </div>
@@ -53,29 +47,34 @@ function ProjectEntry({
       {/* Project title */}
       <div className="space-y-2">
         <h2 className="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">
-          {project.title}
+          {t(`projectData.${project.id}.title`, {
+            defaultValue: project.title,
+          })}
         </h2>
 
         <p className="text-xs text-zinc-500">
-          {project.subtitle}
+          {t(`projectData.${project.id}.subtitle`, {
+            defaultValue: project.subtitle,
+          })}
         </p>
       </div>
 
-      {/* Description */}
       <p className="text-sm leading-7 text-zinc-400 sm:text-[15px]">
-        {project.description}
+        {t(`projectData.${project.id}.description`, {
+          defaultValue: project.description,
+        })}
       </p>
 
       {/* Technical highlights */}
       <div className="space-y-2">
         <h3 className="text-xs font-medium uppercase tracking-wider text-zinc-500">
-          Highlights
+          {t("projects.highlights")}
         </h3>
 
         <ul className="space-y-2">
-          {project.highlights.map((highlight) => (
+          {project.highlights.map((highlight, highlightIndex) => (
             <li
-              key={highlight}
+              key={`${project.id}-${highlightIndex}`}
               className="flex items-start gap-3 text-sm leading-6 text-zinc-400"
             >
               <span
@@ -83,7 +82,11 @@ function ProjectEntry({
                 className="mt-2.5 size-1 shrink-0 rounded-full bg-emerald-500/70"
               />
 
-              <span>{highlight}</span>
+              <span>
+                {t(`projectData.${project.id}.highlights.${highlightIndex}`, {
+                  defaultValue: highlight,
+                })}
+              </span>
             </li>
           ))}
         </ul>
@@ -112,7 +115,7 @@ function ProjectEntry({
               className="inline-flex items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-emerald-400"
             >
               <FaGithub className="size-4" />
-              Source
+              {t("projects.source")}
               <ArrowUpRight className="size-3" />
             </a>
           )}
@@ -124,7 +127,7 @@ function ProjectEntry({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-emerald-400"
             >
-              Live Demo
+              {t("projects.liveDemo")}
               <ArrowUpRight className="size-3.5" />
             </a>
           )}
@@ -135,6 +138,7 @@ function ProjectEntry({
 }
 
 export default function Projects() {
+  const { t } = useTranslation();
   return (
     <div className="mx-auto w-full max-w-2xl space-y-12 pb-16">
       {/* Page introduction */}
@@ -143,15 +147,12 @@ export default function Projects() {
           <FolderGit2 className="size-6 text-zinc-500" />
 
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
-            Projects & Demos
+            {t("projects.title")}
           </h1>
         </div>
 
         <p className="text-sm leading-7 text-zinc-400 sm:text-base">
-          A collection of things I've built, contributed to,
-          and experimented with. Each project represents
-          something I've learned about software development,
-          architecture, or solving real-world problems.
+          {t("projects.description")}
         </p>
       </section>
 
@@ -159,10 +160,7 @@ export default function Projects() {
       <div className="space-y-12">
         {projects.map((project, index) => (
           <div key={project.id}>
-            <ProjectEntry
-              project={project}
-              index={index}
-            />
+            <ProjectEntry project={project} index={index} />
 
             {index < projects.length - 1 && (
               <div className="mt-12 border-b border-zinc-800/60" />
@@ -174,19 +172,22 @@ export default function Projects() {
       {/* Footer note */}
       <section className="border-t border-zinc-800/60 pt-8">
         <p className="text-sm leading-7 text-zinc-500">
-          I'm always experimenting with new technologies
-          and improving my existing projects. You can
-          explore more of my work on{" "}
-          <a
-            href="https://github.com/MinThantMaung"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-zinc-300 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-emerald-400"
-          >
-            GitHub
-            <ArrowUpRight className="size-3" />
-          </a>
-          .
+          <Trans
+            i18nKey="projects.footer"
+            components={{
+              github: (
+                <a
+                  href="https://github.com/MinThantMaung"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-zinc-300 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-emerald-400"
+                />
+              ),
+              externalLink: (
+                <ArrowUpRight className="size-3" aria-hidden="true" />
+              ),
+            }}
+          />
         </p>
       </section>
     </div>

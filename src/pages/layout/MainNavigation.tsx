@@ -1,15 +1,16 @@
-
 import { NavLink } from "react-router-dom";
 import { FileUser } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
+
 import { navLinks } from "@/constants/navigation";
 import type { NavigationProps } from "@/type/navigation.types";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
-export default function MainNavigation({
-  downloadResume,
-}: NavigationProps) {
-  const iconClass =
-    "size-[18px] transition-colors duration-200";
+export default function MainNavigation({ downloadResume }: NavigationProps) {
+  const { t } = useTranslation();
+
+  const iconClass = "size-[18px] transition-colors duration-200";
 
   const iconLinkClass =
     "flex items-center justify-center text-zinc-500 transition-colors duration-200 hover:text-zinc-100";
@@ -43,7 +44,7 @@ export default function MainNavigation({
               }`
             }
           >
-            {link.label}
+            {t(link.label)}
           </NavLink>
         ))}
 
@@ -56,8 +57,8 @@ export default function MainNavigation({
           <button
             type="button"
             onClick={downloadResume}
-            aria-label="View resume"
-            title="Resume"
+            aria-label={t("navigation.resume")}
+            title={t("navigation.resume")}
             className={`${iconLinkClass} cursor-pointer`}
           >
             <FileUser className={iconClass} />
@@ -86,6 +87,9 @@ export default function MainNavigation({
           >
             <FaLinkedin className={iconClass} />
           </a>
+
+          {/* Language switcher */}
+          <LanguageSwitcher />
         </div>
       </div>
     </nav>
