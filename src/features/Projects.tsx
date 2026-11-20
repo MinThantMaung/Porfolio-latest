@@ -24,7 +24,7 @@ function ProjectEntry({ project, index }: ProjectEntryProps) {
 
         <div className="flex items-center gap-2">
           {project.isPrivate && (
-            <span className="inline-flex items-center gap-1 text-xs text-zinc-500">
+            <span className="inline-flex items-center gap-1 text-xs text-zinc-300">
               <LockKeyhole className="size-3" />
               {t("projects.private")}
             </span>
@@ -144,7 +144,7 @@ export default function Projects() {
       {/* Page introduction */}
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <FolderGit2 className="size-6 text-zinc-500" />
+          <FolderGit2 className="size-6 text-zinc-300" />
 
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
             {t("projects.title")}

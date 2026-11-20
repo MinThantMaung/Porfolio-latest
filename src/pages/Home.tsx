@@ -30,7 +30,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-sm text-zinc-500">
+        <div className="flex items-center gap-2 text-sm text-zinc-300">
           <MapPin className="size-4" />
           <span>{t("home.location")}</span>
         </div>
@@ -176,7 +176,7 @@ export default function Home() {
 
           <Link
             to="/projects"
-            className="inline-flex items-center gap-1 text-xs text-zinc-500 transition-colors hover:text-emerald-400"
+            className="inline-flex items-center gap-1 text-xs text-zinc-300 transition-colors hover:text-emerald-400"
           >
             {t("home.selectedWork.allProjects")}
             <ArrowUpRight className="size-3.5" />
