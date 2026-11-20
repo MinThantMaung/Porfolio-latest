@@ -87,6 +87,17 @@
     --brand: #ea580c;
     --page: #faf6f1;
     --surface: #fffaf5;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #18181b;
+    --sidebar-primary: #27272a;
+    --sidebar-primary-foreground: #fafafa;
+    --sidebar-accent: #f4f4f5;
+    --sidebar-accent-foreground: #18181b;
+    --sidebar-border: #e4e4e7;
+    --sidebar-ring: #a1a1aa;
+    --scrollbar-track: #fafafa;
+    --scrollbar-thumb: #a1a1aa;
+    --scrollbar-hover: #71717a;
 }
 
 .dark {
@@ -124,6 +135,17 @@
     --brand: #fb923c;
     --page: #090a0c;
     --surface: #18181b;
+    --sidebar: #0c0d0f;
+    --sidebar-foreground: #e4e4e7;
+    --sidebar-primary: #3f3f46;
+    --sidebar-primary-foreground: #fafafa;
+    --sidebar-accent: #27272a;
+    --sidebar-accent-foreground: #fafafa;
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+    --sidebar-ring: #71717a;
+    --scrollbar-track: #090a0c;
+    --scrollbar-thumb: #3f3f46;
+    --scrollbar-hover: #52525b;
 }
 
 @layer base {
@@ -170,33 +192,28 @@ html {
   }
 }
 
-/* Firefox */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #e8a16c #faf6f1;
-}
-
-/* Chrome, Safari, Edge */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #faf6f1;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #e8a16c;
+  background: #1c1c1c;
   border-radius: 999px;
-  border: 2px solid #faf6f1;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f97316;
+  background: #333333;
 }
 
-::-webkit-scrollbar-corner {
-  background: #faf6f1;
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #1c1c1c transparent;
 }
 
 .portfolio-background {

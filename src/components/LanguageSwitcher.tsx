@@ -26,14 +26,14 @@ export default function LanguageSwitcher({
     <div
       role="group"
       aria-label="Select language"
-      className="relative inline-grid grid-cols-2 rounded-lg border border-zinc-800/80 bg-zinc-900/50 p-[3px]"
+      className="relative inline-grid grid-cols-2 rounded-lg border border-zinc-800/80 bg-zinc-900/50 p-0.75"
     >
       {/* Sliding active indicator */}
       <span
         aria-hidden="true"
         className={`
           pointer-events-none absolute
-          inset-y-[3px] left-[3px]
+          inset-y-0.75 left-0.75
           w-[calc((100%-6px)/2)]
           rounded-md bg-zinc-700/80 shadow-sm
           transition-transform duration-300
