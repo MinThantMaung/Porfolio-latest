@@ -4,7 +4,7 @@ import MobileNavigation from "./MobileNavigation";
 
 export default function Header() {
   const downloadResume = () => {
-    window.open("https://drive.google.com/file/d/124L63aTT2y8lIyDY5hDerRsJExju6sx6/view?usp=sharing", "_blank", "noopener,noreferrer");
+    window.open("https://drive.google.com/file/d/1233dwNFfWXYsnnhkFrgItWveZGu5WHRj/view?usp=sharing", "_blank", "noopener,noreferrer");
   };
 
   return (
