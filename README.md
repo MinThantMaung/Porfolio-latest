@@ -12,8 +12,6 @@ From Myanmar to Japan — building thoughtful interfaces and reliable web applic
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/min-thant-maung-2620411b3/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MinThantMaung)
 
-<a href="https://minthantmaung.vercel.app/"><img src="public/og-image.png" width="820" alt="Portfolio social preview" /></a>
-
 </div>
 
 ---
