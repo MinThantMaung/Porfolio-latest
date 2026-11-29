@@ -12,6 +12,9 @@ From Myanmar to Japan — building thoughtful interfaces and reliable web applic
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/min-thant-maung-2620411b3/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MinThantMaung)
 
+
+[![Portfolio CI](https://github.com/MinThantMaung/Porfolio-latest/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MinThantMaung/Porfolio-latest/actions/workflows/ci.yml)
+
 </div>
 
 ---
@@ -142,7 +145,7 @@ npm ci
 npm run dev
 ```
 
-Repository access is required to clone this project. Open the local URL printed by Vite.
+Open the local URL printed by Vite.
 
 | Command | Purpose |
 | --- | --- |
