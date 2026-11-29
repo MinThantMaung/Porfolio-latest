@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/favicon.svg" width="64" alt="Min Thant Maung portfolio mark" />
+<img src="public/mtm.gif" width="64" alt="Min Thant Maung portfolio mark" />
 
 # Min Thant Maung
 
@@ -11,8 +11,6 @@ From Myanmar to Japan — building thoughtful interfaces and reliable web applic
 [![Portfolio](https://img.shields.io/badge/Explore_my_portfolio-059669?style=for-the-badge&logo=vercel&logoColor=white)](https://minthantmaung.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/min-thant-maung-2620411b3/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MinThantMaung)
-
-[English / 日本語](https://minthantmaung.vercel.app/) · [Selected work](https://minthantmaung.vercel.app/projects) · [Technical stack](https://minthantmaung.vercel.app/stack)
 
 <a href="https://minthantmaung.vercel.app/"><img src="public/og-image.png" width="820" alt="Portfolio social preview" /></a>
 
