@@ -52,7 +52,7 @@ function ProjectEntry({ project, index }: ProjectEntryProps) {
           })}
         </h2>
 
-        <p className="text-xs text-zinc-500">
+        <p className="text-xstext-zinc-400">
           {t(`projectData.${project.id}.subtitle`, {
             defaultValue: project.subtitle,
           })}
@@ -67,7 +67,7 @@ function ProjectEntry({ project, index }: ProjectEntryProps) {
 
       {/* Technical highlights */}
       <div className="space-y-2">
-        <h3 className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+        <h3 className="text-xs font-medium uppercase tracking-widertext-zinc-400">
           {t("projects.highlights")}
         </h3>
 
@@ -171,7 +171,7 @@ export default function Projects() {
 
       {/* Footer note */}
       <section className="border-t border-zinc-800/60 pt-8">
-        <p className="text-sm leading-7 text-zinc-500">
+        <p className="text-sm leading-7text-zinc-400">
           <Trans
             i18nKey="projects.footer"
             components={{

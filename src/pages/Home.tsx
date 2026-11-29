@@ -132,7 +132,7 @@ export default function Home() {
               </p>
             </div>
 
-            <span className="text-xs text-zinc-500">
+            <span className="text-xstext-zinc-400">
               {t("home.experience.period1")}
             </span>
           </div>
@@ -147,7 +147,7 @@ export default function Home() {
               </p>
             </div>
 
-            <span className="text-xs text-zinc-500">
+            <span className="text-xstext-zinc-400">
               {t("home.experience.period2")}
             </span>
           </div>
@@ -160,7 +160,7 @@ export default function Home() {
               <p className="text-sm text-zinc-400">Hex Creative</p>
             </div>
 
-            <span className="text-xs text-zinc-500">
+            <span className="text-xstext-zinc-400">
               {t("home.experience.period3")}
             </span>
           </div>
@@ -194,7 +194,7 @@ export default function Home() {
                     })}
                   </h3>
 
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xstext-zinc-400">
                     {t(`projectData.${project.id}.subtitle`, {
                       defaultValue: project.subtitle,
                     })}{" "}
