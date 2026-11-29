@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/mtm.gif" width="64" alt="Min Thant Maung portfolio mark" />
+<img src="public/mtm.gif" width="180" alt="Min Thant Maung portfolio mark" />
 
 # Min Thant Maung
 
