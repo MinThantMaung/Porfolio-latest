@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import BlogSearch from "../components/BlogSearch";
 import BlogFilters from "../components/BlogFilters";
@@ -8,6 +9,8 @@ import type { BlogFilter } from "../types/blog";
 import { posts } from "../data/posts";
 
 export default function Blog() {
+  const { t } = useTranslation();
+
   const [search, setSearch] = useState("");
   const [category, setCategory] =
     useState<BlogFilter>("All posts");
@@ -44,12 +47,11 @@ export default function Blog() {
       {/* Header */}
       <header className="mb-6 space-y-4">
         <h1 className="text-4xl font-bold tracking-tight">
-          Blog
+          {t("blog.title")}
         </h1>
 
         <p className="leading-relaxed text-muted-foreground">
-          Thoughts on software engineering, things I'm learning,
-          and life along the way.
+          {t("blog.description")}
         </p>
       </header>
 

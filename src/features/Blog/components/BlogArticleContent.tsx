@@ -26,9 +26,30 @@ export default function BlogArticleContent({
       prose-pre:bg-[#141517]
       prose-blockquote:border-emerald-500/40
       prose-hr:border-zinc-800
-      prose-img:rounded-xl"
+      prose-img:rounded-xl
+      prose-table:my-0
+      prose-th:bg-zinc-900
+      prose-th:px-4
+      prose-th:py-3
+      prose-th:text-left
+      prose-th:text-zinc-100
+      prose-td:px-4
+      prose-td:py-3
+      prose-td:text-zinc-300
+      prose-tr:border-zinc-800"
     >
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          table: ({ children }) => (
+            <div className="my-6 overflow-x-auto rounded-xl border border-zinc-800">
+              <table className="w-full text-sm">{children}</table>
+            </div>
+          ),
+        }}
+      >
+        {content}
+      </ReactMarkdown>
     </div>
   );
 }

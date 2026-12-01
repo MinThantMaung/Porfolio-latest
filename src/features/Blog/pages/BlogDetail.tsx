@@ -1,31 +1,19 @@
 import { Link, useParams, useSearchParams } from "react-router";
 import { ArrowLeft, CalendarDays, Clock } from "lucide-react";
-import ReactMarkdown from "react-markdown";
 
 import { posts } from "../data/posts";
 import type { BlogLanguage } from "../types/blog";
 import BlogLanguageSwitcher from "@/components/BlogLanguageSwitcher";
+import NotFoundPage from "@/pages/errors/NotFoundPage";
+import BlogArticleContent from "../components/BlogArticleContent";
 
 export default function BlogDetail() {
   const { slug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-
   const post = posts.find((post) => post.slug === slug);
 
   if (!post) {
-    return (
-      <main className="mx-auto max-w-3xl px-5 py-20 text-center">
-        <h1 className="mb-3 text-2xl font-bold">Article not found</h1>
-
-        <p className="mb-6 text-muted-foreground">
-          The article you are looking for does not exist.
-        </p>
-
-        <Link to="/blog" className="text-sm text-emerald-500 hover:underline">
-          Back to blog
-        </Link>
-      </main>
-    );
+    return <NotFoundPage />;
   }
 
   const language: BlogLanguage =
@@ -138,7 +126,7 @@ export default function BlogDetail() {
   prose-pre:rounded-xl
   prose-img:rounded-xl"
         >
-          <ReactMarkdown>{article.content}</ReactMarkdown>
+          <BlogArticleContent content={article.content} />
         </div>
       </article>
     </main>

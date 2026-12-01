@@ -1,4 +1,5 @@
 import { Search, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Input } from "@/components/ui/input";
 
 type BlogSearchProps = {
@@ -6,7 +7,12 @@ type BlogSearchProps = {
   onChange: (value: string) => void;
 };
 
-export default function BlogSearch({ value, onChange }: BlogSearchProps) {
+export default function BlogSearch({
+  value,
+  onChange,
+}: BlogSearchProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="relative">
       <Search
@@ -17,8 +23,8 @@ export default function BlogSearch({ value, onChange }: BlogSearchProps) {
 
       <Input
         type="text"
-        aria-label="Search articles"
-        placeholder="Search articles..."
+        aria-label={t("blog.search.label")}
+        placeholder={t("blog.search.placeholder")}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="h-12 rounded-lg border-zinc-800
@@ -34,7 +40,7 @@ export default function BlogSearch({ value, onChange }: BlogSearchProps) {
       {value && (
         <button
           type="button"
-          aria-label="Clear search"
+          aria-label={t("blog.search.clear")}
           onClick={() => onChange("")}
           className="absolute right-4 top-1/2
           -translate-y-1/2 cursor-pointer
