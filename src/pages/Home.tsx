@@ -212,7 +212,7 @@ export default function Home() {
                         defaultValue: project.title,
                       }),
                     })}
-                    className="text-zinc-500 transition-colors hover:text-emerald-400"
+                    className="text-zinc-400 transition-colors hover:text-emerald-400"
                   >
                     <ArrowUpRight className="size-4" />
                   </a>
