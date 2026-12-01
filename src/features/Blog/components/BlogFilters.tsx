@@ -1,12 +1,11 @@
 import { cn } from "@/lib/utils";
+
+import { posts } from "../data/posts";
 import type { BlogFilter } from "../types/blog";
 
 const categories: BlogFilter[] = [
   "All posts",
-  "Engineering",
-  "Learning",
-  "Journal",
-  "Life",
+  ...new Set(posts.flatMap((post) => post.tags)),
 ];
 
 type BlogFiltersProps = {
@@ -14,9 +13,16 @@ type BlogFiltersProps = {
   onChange: (value: BlogFilter) => void;
 };
 
-export default function BlogFilters({ value, onChange }: BlogFiltersProps) {
+export default function BlogFilters({
+  value,
+  onChange,
+}: BlogFiltersProps) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div
+      role="group"
+      aria-label="Filter articles"
+      className="flex flex-wrap gap-2"
+    >
       {categories.map((category) => (
         <button
           key={category}
@@ -30,7 +36,7 @@ export default function BlogFilters({ value, onChange }: BlogFiltersProps) {
             "focus-visible:ring-emerald-500/30",
             value === category
               ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-              : "border-zinc-800 bg-[#141517] text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100"
+              : "border-zinc-800 bg-[#141517] text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100",
           )}
         >
           {category}

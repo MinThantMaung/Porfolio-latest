@@ -1,23 +1,20 @@
-export type BlogCategory =
-  | "Engineering"
-  | "Learning"
-  | "Journal"
-  | "Life";
+export type BlogLanguage = "en" | "my";
 
-export type BlogFilter = "All posts" | BlogCategory;
+export type BlogFilter = string;
 
-export type BlogPost = {
-  id: number;
-  slug: string;
+export type BlogTranslation = {
   title: string;
   description: string;
-  category: BlogCategory;
-  cover: string;
-  publishedAt: string;
-  readingTime: number;
+  content: string;
 };
 
-export type BlogPostDetail = BlogPost & {
-  content: string;
+export type BlogPost = {
+  slug: string;
+  date: string;
   tags: string[];
+
+  translations: {
+    en: BlogTranslation;
+    my?: BlogTranslation;
+  };
 };

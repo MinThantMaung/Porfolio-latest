@@ -255,3 +255,71 @@ body {
   margin: 0;
   background-color: #09090b;
 }
+
+
+/* Blog typography */
+
+.blog-content {
+  font-size: 1rem;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+
+/* Code blocks */
+
+.blog-content pre {
+  background-color: #111318;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+/* Inline code */
+
+.blog-content :not(pre) > code {
+  background-color: rgb(16 185 129 / 0.08);
+  color: #059669;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+.dark .blog-content :not(pre) > code {
+  color: #6ee7b7;
+}
+
+.blog-content code::before,
+.blog-content code::after {
+  content: none;
+}
+
+/* Blockquotes */
+
+.blog-content blockquote {
+  border-left: 3px solid #10b981;
+  background-color: rgb(16 185 129 / 0.05);
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 1rem;
+  font-style: normal;
+}
+
+.blog-content blockquote p {
+  margin: 0;
+}
+
+/* Myanmar typography */
+
+article[lang="my"] .blog-content {
+  font-family: "Noto Sans Myanmar", sans-serif;
+  line-height: 2.1;
+}
+
+article[lang="my"] h1,
+article[lang="my"] h2,
+article[lang="my"] h3 {
+  line-height: 1.7;
+}

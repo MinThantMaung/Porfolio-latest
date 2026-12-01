@@ -1,50 +1,99 @@
 import { CalendarDays, Clock3 } from "lucide-react";
-import type { BlogPostDetail } from "../types/blog";
+
+import type { BlogLanguage, BlogPost } from "../types/blog";
+import BlogLanguageSwitcher from "@/components/BlogLanguageSwitcher";
 
 type BlogArticleHeaderProps = {
-  post: BlogPostDetail;
+  post: BlogPost;
+  language: BlogLanguage;
+  onLanguageChange: (language: BlogLanguage) => void;
 };
 
-export default function BlogArticleHeader({ post }: BlogArticleHeaderProps) {
+export default function BlogArticleHeader({
+  post,
+  language,
+  onLanguageChange,
+}: BlogArticleHeaderProps) {
+  const article =
+    post.translations[language] ?? post.translations.en;
+
   const formattedDate = new Intl.DateTimeFormat("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
     timeZone: "UTC",
-  }).format(new Date(post.publishedAt));
+  }).format(new Date(post.date));
+
+  const readingTime = Math.max(
+    1,
+    Math.ceil(
+      post.translations.en.content.trim().split(/\s+/).length / 200,
+    ),
+  );
 
   return (
-    <header className="space-y-5">
-      <span className="text-sm font-medium text-emerald-400">
-        {post.category}
-      </span>
-
-      <h1 className="text-3xl font-bold tracking-tight text-zinc-100 md:text-4xl lg:text-5xl">
-        {post.title}
-      </h1>
-
-      <p className="text-base leading-relaxed text-zinc-400 md:text-lg">
-        {post.description}
-      </p>
-
-      <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-400">
-        <div className="flex items-center gap-2">
-          <CalendarDays className="size-4" />
-
-          <time dateTime={post.publishedAt}>{formattedDate}</time>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Clock3 className="size-4" />
-          <span>{post.readingTime} min read</span>
-        </div>
+    <header className="mb-10 space-y-6 border-b border-zinc-800 pb-8">
+      {/* Tags */}
+      <div className="flex flex-wrap items-center gap-2">
+        {post.tags.map((tag) => (
+          <span
+            key={tag}
+            className="rounded-md border border-emerald-500/20
+            bg-emerald-500/10 px-2.5 py-1 text-xs
+            font-medium text-emerald-400"
+          >
+            {tag}
+          </span>
+        ))}
       </div>
 
-      {/* Article cover */}
-      <div className="flex aspect-21/9 items-center justify-center rounded-xl border border-emerald-500/20 bg-[#10231f]">
-        <span className="text-4xl font-semibold text-emerald-400 md:text-5xl">
-          {post.cover}
-        </span>
+      {/* Title */}
+      <h1
+        lang={language}
+        className="text-3xl font-bold leading-tight
+        tracking-tight text-zinc-100 md:text-4xl"
+      >
+        {article.title}
+      </h1>
+
+      {/* Description */}
+      <p
+        lang={language}
+        className="text-base leading-relaxed text-zinc-400"
+      >
+        {article.description}
+      </p>
+
+      {/* Metadata and language switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-400">
+          <div className="flex items-center gap-2">
+            <CalendarDays
+              className="size-4"
+              aria-hidden="true"
+            />
+
+            <time dateTime={post.date}>
+              {formattedDate}
+            </time>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Clock3
+              className="size-4"
+              aria-hidden="true"
+            />
+
+            <span>{readingTime} min read</span>
+          </div>
+        </div>
+
+        {post.translations.my && (
+          <BlogLanguageSwitcher
+            language={language}
+            onChange={onLanguageChange}
+          />
+        )}
       </div>
     </header>
   );

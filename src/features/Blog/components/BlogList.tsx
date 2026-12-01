@@ -1,4 +1,5 @@
 import { FileText } from "lucide-react";
+
 import BlogCard from "./BlogCard";
 import type { BlogPost } from "../types/blog";
 
@@ -11,7 +12,10 @@ export default function BlogList({ posts }: BlogListProps) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
         <div className="flex size-14 items-center justify-center rounded-xl border border-zinc-800 bg-[#141517]">
-          <FileText aria-hidden="true" className="size-6 text-zinc-500" />
+          <FileText
+            aria-hidden="true"
+            className="size-6 text-zinc-500"
+          />
         </div>
 
         <div className="space-y-1.5">
@@ -29,16 +33,18 @@ export default function BlogList({ posts }: BlogListProps) {
 
   const groupedPosts = posts.reduce<Record<string, BlogPost[]>>(
     (groups, post) => {
-      const year = post.publishedAt.slice(0, 4);
+      const year = post.date.slice(0, 4);
 
       (groups[year] ??= []).push(post);
 
       return groups;
     },
-    {}
+    {},
   );
 
-  const years = Object.keys(groupedPosts).sort((a, b) => Number(b) - Number(a));
+  const years = Object.keys(groupedPosts).sort(
+    (a, b) => Number(b) - Number(a),
+  );
 
   return (
     <div className="space-y-10">
@@ -50,7 +56,7 @@ export default function BlogList({ posts }: BlogListProps) {
 
           <div>
             {groupedPosts[year].map((post) => (
-              <BlogCard key={post.id} post={post} />
+              <BlogCard key={post.slug} post={post} />
             ))}
           </div>
         </section>

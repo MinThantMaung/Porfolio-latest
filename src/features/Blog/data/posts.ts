@@ -1,23 +1,49 @@
-import type { BlogPostDetail } from "../types/blog";
-import jsContent from "../contents/understanding-javascript.md?raw";
+import javascriptEn from "../contents/en/understanding-javascript.md?raw"
+import javascriptMy from "../contents/my/understanding-javascript.md?raw"
 
-export const posts: BlogPostDetail[] = [
+export type BlogLanguage = "en" | "my";
+
+export type BlogPost = {
+  slug: string;
+  date: string;
+  tags: string[];
+
+  translations: {
+    en: {
+      title: string;
+      description: string;
+      content: string;
+    };
+    my?: {
+      title: string;
+      description: string;
+      content: string;
+    };
+  };
+};
+
+export const posts: BlogPost[] = [
   {
-    id: 1,
-    slug: "understanding-javascript",
-    title: "JavaScript Beyond the Basics: My Learning Journey",
-    description:
-      "Revisiting JavaScript fundamentals, challenging what I already know, and documenting my journey toward becoming a better software engineer.",
-    category: "Learning",
-    cover: "JS",
-    publishedAt: "2026-12-01",
-    readingTime: 15,
-    tags: [
-      "JavaScript",
-      "Fundamentals",
-      "Interview Preparation",
-      "Learning Journey",
-    ],
-    content: jsContent,
+    slug: "javascript-learning-journey",
+    date: "2026-12-01",
+    tags: ["JavaScript", "Learning Journey"],
+
+    translations: {
+      en: {
+        title:
+          "JavaScript Beyond the Basics: My Learning Journey",
+        description:
+          "Revisiting JavaScript fundamentals.",
+        content: javascriptEn,
+      },
+
+      my: {
+        title:
+          "JavaScript အခြေခံများကို ပြန်လည်လေ့လာခြင်း",
+        description:
+          "JavaScript ရဲ့ အခြေခံသဘောတရားတွေကို ပြန်လည်လေ့လာနေတဲ့ ကျွန်တော့်ရဲ့ မှတ်တမ်း။",
+        content: javascriptMy,
+      },
+    },
   },
 ];

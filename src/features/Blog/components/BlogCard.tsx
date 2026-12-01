@@ -1,4 +1,6 @@
 import { Link } from "react-router";
+import { Languages } from "lucide-react";
+
 import type { BlogPost } from "../types/blog";
 
 type BlogCardProps = {
@@ -6,12 +8,22 @@ type BlogCardProps = {
 };
 
 export default function BlogCard({ post }: BlogCardProps) {
+  const { en, my } = post.translations;
+
   const formattedDate = new Intl.DateTimeFormat("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
     timeZone: "UTC",
-  }).format(new Date(post.publishedAt));
+  }).format(new Date(post.date));
+
+  const readingTime = Math.max(
+    1,
+    Math.ceil(en.content.trim().split(/\s+/).length / 200),
+  );
+
+  const cover =
+    post.tags[0] === "JavaScript" ? "JS" : post.tags[0] ?? "Blog";
 
   return (
     <Link
@@ -31,7 +43,7 @@ export default function BlogCard({ post }: BlogCardProps) {
         sm:w-56"
       >
         <span className="text-3xl font-semibold text-emerald-400">
-          {post.cover}
+          {cover}
         </span>
       </div>
 
@@ -39,17 +51,28 @@ export default function BlogCard({ post }: BlogCardProps) {
       <div className="min-w-0 flex-1 space-y-2">
         {/* Metadata */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-medium text-emerald-400">{post.category}</span>
+          {post.tags[0] && (
+            <>
+              <span className="font-medium text-emerald-400">
+                {post.tags[0]}
+              </span>
 
-          <span className="text-zinc-600">·</span>
+              <span className="text-zinc-600">·</span>
+            </>
+          )}
 
-          <time dateTime={post.publishedAt} className="text-zinc-400">
+          <time
+            dateTime={post.date}
+            className="text-zinc-400"
+          >
             {formattedDate}
           </time>
 
           <span className="text-zinc-600">·</span>
 
-          <span className="text-zinc-400">{post.readingTime} min read</span>
+          <span className="text-zinc-400">
+            {readingTime} min read
+          </span>
         </div>
 
         {/* Title */}
@@ -58,13 +81,22 @@ export default function BlogCard({ post }: BlogCardProps) {
           text-zinc-100 transition-colors duration-200
           group-hover:text-emerald-400"
         >
-          {post.title}
+          {en.title}
         </h3>
 
         {/* Description */}
         <p className="text-sm leading-relaxed text-zinc-400">
-          {post.description}
+          {en.description}
         </p>
+
+        {/* Available languages */}
+        <div className="flex items-center gap-1.5 text-xs text-zinc-500">
+          <Languages className="size-3.5" aria-hidden="true" />
+
+          <span>
+            {my ? "English / မြန်မာ" : "English"}
+          </span>
+        </div>
       </div>
     </Link>
   );
