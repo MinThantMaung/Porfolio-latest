@@ -11,4 +11,8 @@ export const navLinks = [
     label: "navigation.projects",
     href: "/projects",
   },
+  {
+    label: "navigation.blog",
+    href: "/blog",
+  },
 ];
