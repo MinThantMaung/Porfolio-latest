@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minthantmaung.vercel.app/sitemap.xml
