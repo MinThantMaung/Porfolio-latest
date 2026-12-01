@@ -47,7 +47,7 @@ export default function BlogDetail() {
       <Link
         to="/blog"
         className="mb-8 inline-flex items-center gap-2 text-sm
-        text-zinc-500 transition-colors hover:text-emerald-500
+        text-zinc-400 transition-colors hover:text-emerald-500
         dark:text-zinc-400 dark:hover:text-emerald-400"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />

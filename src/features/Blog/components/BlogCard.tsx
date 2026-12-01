@@ -90,7 +90,7 @@ export default function BlogCard({ post }: BlogCardProps) {
         </p>
 
         {/* Available languages */}
-        <div className="flex items-center gap-1.5 text-xs text-zinc-500">
+        <div className="flex items-center gap-1.5 text-xs text-zinc-400">
           <Languages className="size-3.5" aria-hidden="true" />
 
           <span>

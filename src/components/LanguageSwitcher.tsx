@@ -60,7 +60,7 @@ export default function LanguageSwitcher({
               ${
                 isActive
                   ? "text-zinc-100"
-                  : "text-zinc-500 hover:text-zinc-200"
+                  : "text-zinc-400 hover:text-zinc-200"
               }
             `}
           >

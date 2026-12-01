@@ -14,7 +14,7 @@ export default function BlogList({ posts }: BlogListProps) {
         <div className="flex size-14 items-center justify-center rounded-xl border border-zinc-800 bg-[#141517]">
           <FileText
             aria-hidden="true"
-            className="size-6 text-zinc-500"
+            className="size-6 text-zinc-400"
           />
         </div>
 
