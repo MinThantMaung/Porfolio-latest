@@ -95,5 +95,27 @@
     "source": "Source",
     "liveDemo": "Live Demo",
     "footer": "I'm always experimenting with new technologies and improving my existing projects. You can explore more of my work on <github>GitHub<externalLink></externalLink></github>."
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Thoughts on software engineering, things I'm learning, and life along the way.",
+    "search": {
+      "placeholder": "Search articles...",
+      "label": "Search articles",
+      "clear": "Clear search"
+    }
+  },
+  "errors": {
+    "backHome": "Back to home",
+    "exploreBlog": "Explore blog",
+    "tryAgain": "Try again",
+    "notFound": {
+      "title": "Looks like you're lost.",
+      "description": "The page you're looking for doesn't exist or might have been moved."
+    },
+    "unexpected": {
+      "title": "Something went wrong.",
+      "description": "An unexpected error occurred. Please try again."
+    }
   }
 }

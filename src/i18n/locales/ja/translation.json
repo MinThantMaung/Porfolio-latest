@@ -1,4 +1,3 @@
-
 {
   "navigation": {
     "home": "ホーム",
@@ -141,6 +140,28 @@
         "React Routerを使用して、レスポンシブ対応のマルチページ構成を実装。",
         "再利用可能なReactコンポーネントとTypeScriptによる型定義を活用し、保守しやすい構成に整理。"
       ]
+    }
+  },
+  "blog": {
+    "title": "ブログ",
+    "description": "ソフトウェア開発や日々の学び、日常生活について綴っています。",
+    "search": {
+      "placeholder": "記事を検索...",
+      "label": "記事を検索",
+      "clear": "検索をクリア"
+    }
+  },
+  "errors": {
+    "backHome": "ホームに戻る",
+    "exploreBlog": "ブログを見る",
+    "tryAgain": "再試行",
+    "notFound": {
+      "title": "ページが見つかりません。",
+      "description": "お探しのページは存在しないか、移動された可能性があります。"
+    },
+    "unexpected": {
+      "title": "エラーが発生しました。",
+      "description": "予期しないエラーが発生しました。もう一度お試しください。"
     }
   }
 }

@@ -20,17 +20,33 @@ JavaScript ကို သုံးလာတာ နှစ်အတော်ကြ�
 
 ## Day 1 — JavaScript အခြေခံများ
 
-### 01. `var`, `let` နဲ့ `const`
+### 01. `var`, `let` နှင့် `const`
 
-နေ့စဉ်အလုပ်မှာ `let` နဲ့ `const` ကို သုံးနေကျပေမယ့် JavaScript က ဒီ variable တွေကို ဖန်တီးတဲ့အခါ တကယ်ဘာတွေဖြစ်သွားလဲဆိုတာ သိချင်လာတယ်။
+နေ့စဉ် Coding ရေးတဲ့အခါ `let` နဲ့ `const` ကို အသုံးပြုနေကျဖြစ်ပေမယ့် JavaScript က ဒီ Variables တွေကို ဖန်တီးတဲ့အခါ နောက်ကွယ်မှာ ဘာတွေဖြစ်ပျက်နေလဲဆိုတာ ပိုပြီးနားလည်ချင်ခဲ့ပါတယ်။
 
-| အချက် | `var` | `let` | `const` |
-| --- | --- | --- | --- |
-| Scope | Function | Block | Block |
-| Scope တစ်ခုတည်းမှာ ပြန်ကြေညာနိုင်ခြင်း | ရ | မရ | မရ |
-| Reassignment | ရ | ရ | မရ |
-| Hoisting | ရှိ | ရှိ | ရှိ |
-| Declaration မလုပ်ဆောင်မီ အခြေအနေ | `undefined` | Uninitialized | Uninitialized |
+#### `var` — အရင်က အသုံးပြုခဲ့တဲ့ နည်းလမ်း
+
+- **Scope:** Function-scoped ဖြစ်ပါတယ်။
+- **Redeclaration:** ထပ်မံကြေညာလို့ရပါတယ်။
+- **Reassignment:** တန်ဖိုးပြန်ပြောင်းလို့ရပါတယ်။
+- **Hoisted:** ဖြစ်ပါတယ်။
+- **Initial value:** `undefined`
+
+#### `let` — တန်ဖိုးပြောင်းလဲဖို့ လိုအပ်တဲ့အခါ
+
+- **Scope:** Block-scoped ဖြစ်ပါတယ်။
+- **Redeclaration:** တူညီတဲ့ Scope ထဲမှာ ထပ်မံကြေညာလို့မရပါဘူး။
+- **Reassignment:** တန်ဖိုးပြန်ပြောင်းလို့ရပါတယ်။
+- **Hoisted:** ဖြစ်ပါတယ်။
+- **Initial state:** Uninitialized (TDZ)
+
+#### `const` — ကျွန်တော် အဓိကရွေးချယ်အသုံးပြုတဲ့ နည်းလမ်း
+
+- **Scope:** Block-scoped ဖြစ်ပါတယ်။
+- **Redeclaration:** တူညီတဲ့ Scope ထဲမှာ ထပ်မံကြေညာလို့မရပါဘူး။
+- **Reassignment:** တန်ဖိုးပြန်သတ်မှတ်လို့မရပါဘူး။
+- **Hoisted:** ဖြစ်ပါတယ်။
+- **Initial state:** Uninitialized (TDZ)
 
 > **မှတ်ထားဖို့**
 >

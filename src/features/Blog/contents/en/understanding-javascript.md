@@ -24,13 +24,29 @@ I'm going back to the fundamentals and keeping my notes here as I learn. I want 
 
 I already use `let` and `const` in my daily work, but I wanted to understand what actually happens when JavaScript creates these variables.
 
-| Feature | `var` | `let` | `const` |
-| --- | --- | --- | --- |
-| Scope | Function | Block | Block |
-| Redeclaration in the same scope | Yes | No | No |
-| Reassignment | Yes | Yes | No |
-| Hoisted | Yes | Yes | Yes |
-| Before declaration executes | `undefined` | Uninitialized | Uninitialized |
+#### `var` — The old way
+
+- **Scope:** Function-scoped
+- **Redeclaration:** Allowed
+- **Reassignment:** Allowed
+- **Hoisted:** Yes
+- **Initial value:** `undefined`
+
+#### `let` — When values need to change
+
+- **Scope:** Block-scoped
+- **Redeclaration:** Not allowed in the same scope
+- **Reassignment:** Allowed
+- **Hoisted:** Yes
+- **Initial state:** Uninitialized (TDZ)
+
+#### `const` — My default choice
+
+- **Scope:** Block-scoped
+- **Redeclaration:** Not allowed in the same scope
+- **Reassignment:** Not allowed
+- **Hoisted:** Yes
+- **Initial state:** Uninitialized (TDZ)
 
 > **Remember**
 >
