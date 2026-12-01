@@ -1,8 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "./pages/layout/RootLayout";
-import Home from "./pages/Home";
-import Stack from "./features/Stack";
-import Projects from "./features/Projects";
 
 export const router = createBrowserRouter([
   {
@@ -11,15 +8,43 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Home />,
-      },
+        lazy: async () => {
+            const mod = await import("./pages/Home");
+
+            return { Component: mod.default };
+          },
+        },
       {
         path: "stack",
-        element: <Stack />,
+        lazy: async () => {
+          const mod = await import("./features/Stack");
+
+          return { Component: mod.default };
+        },
       },
       {
         path: "projects",
-        element: <Projects />,
+        lazy: async () => {
+          const mod = await import("./features/Projects");
+
+          return { Component: mod.default };
+        },
+      },
+      {
+        path: "blog",
+        lazy: async () => {
+          const mod = await import("./features/Blog/pages/Blog");
+
+          return { Component: mod.default };
+        },
+      },
+      {
+        path: "blog/:slug",
+        lazy: async () => {
+          const mod = await import("./features/Blog/pages/BlogDetail");
+
+          return { Component: mod.default };
+        },
       },
     ],
   },
