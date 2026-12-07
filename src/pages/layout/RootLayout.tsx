@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import Header from "./Header";
 import DocumentLanguage from "@/components/DocumentLanguage";
+import Canonical from "@/components/seo/Canonical";
 
 function RootLayout() {
   return (
@@ -10,6 +11,7 @@ function RootLayout() {
       <Header />
 
       <main className="mx-auto mt-16 w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 sm:py-16">
+        <Canonical />
         <Outlet />
       </main>
 

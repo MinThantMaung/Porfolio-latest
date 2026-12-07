@@ -1,0 +1,22 @@
+# Min Thant Maung
+
+> Full-stack developer based in Japan, specializing in
+> React, TypeScript, Node.js, and PostgreSQL.
+
+This portfolio showcases my professional experience,
+technical skills, personal projects, and learning journey.
+
+## Portfolio
+
+- [Home](https://minthantmaung.vercel.app/): About me and professional experience.
+- [Stack](https://minthantmaung.vercel.app/stack): Technologies and development tools.
+- [Projects](https://minthantmaung.vercel.app/projects): Personal software development projects.
+
+## Blog
+
+- [Blog](https://minthantmaung.vercel.app/blog): Technical articles, learning notes, and personal journals.
+- [JavaScript Learning Journey](https://minthantmaung.vercel.app/blog/javascript-learning-journey): JavaScript fundamentals and interview preparation.
+
+## Source Code
+
+- [GitHub](https://github.com/MinThantMaung): Open-source projects and repositories.
