@@ -6,7 +6,7 @@ import Canonical from "@/components/seo/Canonical";
 
 function RootLayout() {
   return (
-    <div className="portfolio-background flex min-h-dvh flex-col text-zinc-300">
+    <div className="portfolio-background flex min-h-dvh flex-col text-zinc-700 dark:text-zinc-300">
       <DocumentLanguage />
       <Header />
 

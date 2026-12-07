@@ -4,7 +4,9 @@
     "stack": "Stack",
     "projects": "Projects",
     "blog": "Blog",
-    "resume": "Resume"
+    "resume": "Resume",
+    "lightTheme": "Switch to light theme",
+    "darkTheme": "Switch to dark theme"
   },
   "home": {
     "introduction": "Hey! I'm Min, a full-stack software engineer based in Japan. I enjoy building useful applications, exploring new technologies, and solving challenging problems.",

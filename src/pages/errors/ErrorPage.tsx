@@ -38,10 +38,10 @@ export default function ErrorPage() {
         type="button"
         onClick={() => window.location.reload()}
         className="inline-flex cursor-pointer items-center gap-2
-rounded-lg border border-zinc-800 bg-[#141517]
-px-4 py-2.5 text-sm font-medium text-zinc-300
-transition-colors hover:border-zinc-700
-hover:bg-zinc-800 hover:text-zinc-100
+rounded-lg border border-zinc-300 dark:border-zinc-800 bg-surface
+px-4 py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300
+transition-colors hover:border-zinc-400 dark:hover:border-zinc-700
+hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-950 dark:hover:text-zinc-100
 focus-visible:outline-none
 focus-visible:ring-2 focus-visible:ring-emerald-500/40"
       >

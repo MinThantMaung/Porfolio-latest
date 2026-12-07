@@ -19,13 +19,13 @@ export default function ErrorLayout({
     <main
       className="fixed inset-0 z-50 flex min-h-dvh
       items-center justify-center overflow-y-auto
-      bg-[#090a0c] px-6 py-12 text-center"
+      bg-page px-6 py-12 text-center"
     >
       {/* Dotted background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0
-        bg-[radial-gradient(#ffffff15_1px,transparent_1px)]
+        bg-[radial-gradient(#18181b15_1px,transparent_1px)] dark:bg-[radial-gradient(#ffffff15_1px,transparent_1px)]
         bg-size-[20px_20px]
         mask-[radial-gradient(ellipse_at_center,black,transparent_75%)]"
       />
@@ -34,7 +34,7 @@ export default function ErrorLayout({
       <div className="relative z-10 w-full max-w-lg">
         <p
           className="mb-6 font-mono text-xs font-medium
-          uppercase tracking-[0.25em] text-emerald-400"
+          uppercase tracking-[0.25em] text-emerald-800 dark:text-emerald-400"
         >
           // {label}
         </p>
@@ -52,14 +52,14 @@ export default function ErrorLayout({
 
         <h1
           className="mt-6 text-2xl font-semibold
-          tracking-tight text-zinc-100 sm:text-3xl"
+          tracking-tight text-zinc-950 dark:text-zinc-100 sm:text-3xl"
         >
           {title}
         </h1>
 
         <p
           className="mx-auto mt-4 max-w-md text-sm
-          leading-7 text-zinc-400 sm:text-base"
+          leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base"
         >
           {description}
         </p>

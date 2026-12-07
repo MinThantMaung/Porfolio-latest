@@ -29,20 +29,20 @@ export default function BlogCard({ post }: BlogCardProps) {
     <Link
       to={`/blog/${post.slug}`}
       className="group flex flex-col gap-5 border-b
-      border-zinc-800 py-6
+      border-zinc-300 dark:border-zinc-800 py-6
       sm:flex-row sm:items-center"
     >
       {/* Cover */}
       <div
         className="flex aspect-video w-full shrink-0
         items-center justify-center rounded-xl border
-        border-emerald-500/20 bg-[#10231f]
+        border-emerald-500/20 bg-emerald-100 dark:bg-[#10231f]
         transition-colors duration-300
         group-hover:border-emerald-500/40
-        group-hover:bg-[#142e26]
+        group-hover:bg-emerald-200 dark:group-hover:bg-[#142e26]
         sm:w-56"
       >
-        <span className="text-3xl font-semibold text-emerald-400">
+        <span className="text-3xl font-semibold text-emerald-800 dark:text-emerald-400">
           {cover}
         </span>
       </div>
@@ -53,24 +53,24 @@ export default function BlogCard({ post }: BlogCardProps) {
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {post.tags[0] && (
             <>
-              <span className="font-medium text-emerald-400">
+              <span className="font-medium text-emerald-800 dark:text-emerald-400">
                 {post.tags[0]}
               </span>
 
-              <span className="text-zinc-600">·</span>
+              <span className="text-zinc-500 dark:text-zinc-600">·</span>
             </>
           )}
 
           <time
             dateTime={post.date}
-            className="text-zinc-400"
+            className="text-zinc-600 dark:text-zinc-400"
           >
             {formattedDate}
           </time>
 
-          <span className="text-zinc-600">·</span>
+          <span className="text-zinc-500 dark:text-zinc-600">·</span>
 
-          <span className="text-zinc-400">
+          <span className="text-zinc-600 dark:text-zinc-400">
             {readingTime} min read
           </span>
         </div>
@@ -78,19 +78,19 @@ export default function BlogCard({ post }: BlogCardProps) {
         {/* Title */}
         <h3
           className="text-xl font-semibold tracking-tight
-          text-zinc-100 transition-colors duration-200
-          group-hover:text-emerald-400"
+          text-zinc-950 dark:text-zinc-100 transition-colors duration-200
+          group-hover:text-emerald-800 dark:group-hover:text-emerald-400"
         >
           {en.title}
         </h3>
 
         {/* Description */}
-        <p className="text-sm leading-relaxed text-zinc-400">
+        <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
           {en.description}
         </p>
 
         {/* Available languages */}
-        <div className="flex items-center gap-1.5 text-xs text-zinc-400">
+        <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-500">
           <Languages className="size-3.5" aria-hidden="true" />
 
           <span>

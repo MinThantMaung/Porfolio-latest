@@ -21,16 +21,16 @@ export default function Home() {
       {/* Introduction */}
       <section className="space-y-5">
         <div className="space-y-3">
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 sm:text-4xl">
             Min Thant Maung
           </h1>
 
-          <p className="text-sm leading-7 text-zinc-400 sm:text-base">
+          <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
             {t("home.introduction")}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-sm text-zinc-300">
+        <div className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
           <MapPin className="size-4" />
           <span>{t("home.location")}</span>
         </div>
@@ -38,16 +38,16 @@ export default function Home() {
 
       {/* Currently */}
       <section className="space-y-4">
-        <h2 className="text-lg font-medium text-zinc-200">
+        <h2 className="text-lg font-medium text-zinc-800 dark:text-zinc-200">
           {t("home.currently.title")}
         </h2>
 
-        <div className="space-y-2 text-sm leading-7 text-zinc-400">
+        <div className="space-y-2 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
           <p>
             <Trans
               i18nKey="home.currently.workDescription"
               components={{
-                company: <span className="font-medium text-zinc-200" />,
+                company: <span className="font-medium text-zinc-800 dark:text-zinc-200" />,
               }}
             />
           </p>
@@ -58,7 +58,7 @@ export default function Home() {
             {currentStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded bg-zinc-800/70 px-2 py-0.5 text-xs text-zinc-300"
+                className="rounded bg-zinc-200/70 dark:bg-zinc-800/70 px-2 py-0.5 text-xs text-zinc-700 dark:text-zinc-300"
               >
                 {tech}
               </span>
@@ -71,7 +71,7 @@ export default function Home() {
             {exploring.map((tech) => (
               <span
                 key={tech}
-                className="rounded bg-zinc-800/70 px-2 py-0.5 text-xs text-zinc-300"
+                className="rounded bg-zinc-200/70 dark:bg-zinc-800/70 px-2 py-0.5 text-xs text-zinc-700 dark:text-zinc-300"
               >
                 {tech}
               </span>
@@ -82,11 +82,11 @@ export default function Home() {
 
       {/* About */}
       <section className="space-y-4">
-        <h2 className="text-lg font-medium text-zinc-200">
+        <h2 className="text-lg font-medium text-zinc-800 dark:text-zinc-200">
           {t("home.about.title")}
         </h2>
 
-        <div className="space-y-4 text-sm leading-7 text-zinc-400 sm:text-[15px]">
+        <div className="space-y-4 text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
           <p>{t("home.about.paragraph1")}</p>
 
           <p>{t("home.about.paragraph2")}</p>
@@ -100,13 +100,13 @@ export default function Home() {
                 stack: (
                   <Link
                     to="/stack"
-                    className="font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-emerald-400"
+                    className="font-medium text-zinc-800 dark:text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400"
                   />
                 ),
                 projects: (
                   <Link
                     to="/projects"
-                    className="font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-emerald-400"
+                    className="font-medium text-zinc-800 dark:text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400"
                   />
                 ),
               }}
@@ -117,50 +117,50 @@ export default function Home() {
 
       {/* Experience */}
       <section className="space-y-5">
-        <h2 className="text-lg font-medium text-zinc-200">
+        <h2 className="text-lg font-medium text-zinc-800 dark:text-zinc-200">
           {t("home.experience.title")}
         </h2>
 
         <div className="space-y-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
             <div>
-              <h3 className="text-sm font-medium text-zinc-200">
+              <h3 className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
                 {t("home.experience.systemEngineer")}
               </h3>
-              <p className="text-sm text-zinc-400">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
                 Global Innovation Consulting · {t("home.experience.japan")}
               </p>
             </div>
 
-            <span className="text-xstext-zinc-400">
+            <span className="text-xs text-zinc-600 dark:text-zinc-400">
               {t("home.experience.period1")}
             </span>
           </div>
 
           <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
             <div>
-              <h3 className="text-sm font-medium text-zinc-200">
+              <h3 className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
                 {t("home.experience.webDeveloper")}
               </h3>
-              <p className="text-sm text-zinc-400">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
                 Global Innovation Consulting · {t("home.experience.myanmar")}
               </p>
             </div>
 
-            <span className="text-xstext-zinc-400">
+            <span className="text-xs text-zinc-600 dark:text-zinc-400">
               {t("home.experience.period2")}
             </span>
           </div>
 
           <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
             <div>
-              <h3 className="text-sm font-medium text-zinc-200">
+              <h3 className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
                 {t("home.experience.androidDeveloper")}
               </h3>
-              <p className="text-sm text-zinc-400">Hex Creative</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">Hex Creative</p>
             </div>
 
-            <span className="text-xstext-zinc-400">
+            <span className="text-xs text-zinc-600 dark:text-zinc-400">
               {t("home.experience.period3")}
             </span>
           </div>
@@ -170,13 +170,13 @@ export default function Home() {
       {/* Selected Work */}
       <section className="space-y-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-medium text-zinc-200">
+          <h2 className="text-lg font-medium text-zinc-800 dark:text-zinc-200">
             {t("home.selectedWork.title")}
           </h2>
 
           <Link
             to="/projects"
-            className="inline-flex items-center gap-1 text-xs text-zinc-300 transition-colors hover:text-emerald-400"
+            className="inline-flex items-center gap-1 text-xs text-zinc-700 dark:text-zinc-300 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400"
           >
             {t("home.selectedWork.allProjects")}
             <ArrowUpRight className="size-3.5" />
@@ -188,13 +188,13 @@ export default function Home() {
             <article key={project.id} className="space-y-2">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <h3 className="text-sm font-medium text-zinc-200">
+                  <h3 className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
                     {t(`projectData.${project.id}.title`, {
                       defaultValue: project.title,
                     })}
                   </h3>
 
-                  <p className="text-xstext-zinc-400">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
                     {t(`projectData.${project.id}.subtitle`, {
                       defaultValue: project.subtitle,
                     })}{" "}
@@ -212,14 +212,14 @@ export default function Home() {
                         defaultValue: project.title,
                       }),
                     })}
-                    className="text-zinc-400 transition-colors hover:text-emerald-400"
+                    className="text-zinc-600 dark:text-zinc-500 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400"
                   >
                     <ArrowUpRight className="size-4" />
                   </a>
                 )}
               </div>
 
-              <p className="text-sm leading-6 text-zinc-400">
+              <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                 {t(`projectData.${project.id}.description`, {
                   defaultValue: project.description,
                 })}
@@ -229,7 +229,7 @@ export default function Home() {
                 {project.technologies.slice(0, 4).map((tech) => (
                   <span
                     key={tech}
-                    className="rounded bg-zinc-800/60 px-2 py-0.5 text-xs text-zinc-400"
+                    className="rounded bg-zinc-200/60 dark:bg-zinc-800/60 px-2 py-0.5 text-xs text-zinc-600 dark:text-zinc-400"
                   >
                     {tech}
                   </span>
@@ -242,11 +242,11 @@ export default function Home() {
 
       {/* Beyond coding */}
       <section className="space-y-4">
-        <h2 className="text-lg font-medium text-zinc-200">
+        <h2 className="text-lg font-medium text-zinc-800 dark:text-zinc-200">
           {t("home.beyondCoding.title")}
         </h2>
 
-        <div className="space-y-4 text-sm leading-7 text-zinc-400 sm:text-[15px]">
+        <div className="space-y-4 text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
           <p>{t("home.beyondCoding.paragraph1")}</p>
           <p>{t("home.beyondCoding.paragraph2")}</p>
         </div>
@@ -254,7 +254,7 @@ export default function Home() {
 
       {/* Contact */}
       <section className="space-y-4">
-        <h2 className="text-lg font-medium text-zinc-200">
+        <h2 className="text-lg font-medium text-zinc-800 dark:text-zinc-200">
           {t("home.contact.title")}
         </h2>
 
@@ -264,7 +264,7 @@ export default function Home() {
             href="https://github.com/MinThantMaung"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-emerald-400"
+            className="inline-flex items-center gap-1.5 text-sm text-zinc-700 dark:text-zinc-300 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400"
           >
             <FaGithub className="size-4" />
             GitHub
@@ -276,7 +276,7 @@ export default function Home() {
             href="https://linkedin.com/in/min-thant-maung-2620411b3"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-emerald-400"
+            className="inline-flex items-center gap-1.5 text-sm text-zinc-700 dark:text-zinc-300 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400"
           >
             <FaLinkedin className="size-4" />
             LinkedIn
@@ -286,7 +286,7 @@ export default function Home() {
           {/* Email */}
           <a
             href="mailto:minthantmg169@gmail.com"
-            className="inline-flex items-center gap-1.5 text-sm text-zinc-300 transition-colors hover:text-emerald-400"
+            className="inline-flex items-center gap-1.5 text-sm text-zinc-700 dark:text-zinc-300 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400"
           >
             <Mail className="size-4" />
             {t("home.contact.email")}

@@ -20,8 +20,8 @@ export default function BlogLanguageSwitcher({
       role="group"
       aria-label="Article language"
       className="inline-flex items-center gap-1
-      rounded-xl border border-zinc-800
-      bg-[#141517] p-1"
+      rounded-xl border border-zinc-300 dark:border-zinc-800
+      bg-surface p-1"
     >
       {languages.map((item) => (
         <button
@@ -36,8 +36,8 @@ export default function BlogLanguageSwitcher({
             "transition-all duration-200",
             "focus-visible:outline-2 focus-visible:outline-emerald-400",
             language === item.value
-              ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-              : "text-zinc-400 hover:text-zinc-200",
+              ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
+              : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
           )}
         >
           {item.label}

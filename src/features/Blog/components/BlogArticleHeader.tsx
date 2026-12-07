@@ -32,7 +32,7 @@ export default function BlogArticleHeader({
   );
 
   return (
-    <header className="mb-10 space-y-6 border-b border-zinc-800 pb-8">
+    <header className="mb-10 space-y-6 border-b border-zinc-300 dark:border-zinc-800 pb-8">
       {/* Tags */}
       <div className="flex flex-wrap items-center gap-2">
         {post.tags.map((tag) => (
@@ -40,7 +40,7 @@ export default function BlogArticleHeader({
             key={tag}
             className="rounded-md border border-emerald-500/20
             bg-emerald-500/10 px-2.5 py-1 text-xs
-            font-medium text-emerald-400"
+            font-medium text-emerald-800 dark:text-emerald-400"
           >
             {tag}
           </span>
@@ -51,7 +51,7 @@ export default function BlogArticleHeader({
       <h1
         lang={language}
         className="text-3xl font-bold leading-tight
-        tracking-tight text-zinc-100 md:text-4xl"
+        tracking-tight text-zinc-950 dark:text-zinc-100 md:text-4xl"
       >
         {article.title}
       </h1>
@@ -59,14 +59,14 @@ export default function BlogArticleHeader({
       {/* Description */}
       <p
         lang={language}
-        className="text-base leading-relaxed text-zinc-400"
+        className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400"
       >
         {article.description}
       </p>
 
       {/* Metadata and language switcher */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-400">
+        <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-600 dark:text-zinc-400">
           <div className="flex items-center gap-2">
             <CalendarDays
               className="size-4"

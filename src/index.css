@@ -258,6 +258,30 @@
   animation: fade-up 0.8s ease-out both;
 }
 
+@keyframes reveal-theme {
+  from {
+    clip-path: circle(0 at var(--theme-transition-origin));
+  }
+  to {
+    clip-path: circle(var(--theme-transition-radius) at var(--theme-transition-origin));
+  }
+}
+
+.theme-transition::view-transition-old(root),
+.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-transition::view-transition-new(root) {
+  animation: reveal-theme 420ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}
 
 /* ========================================
    Accessibility
@@ -288,18 +312,18 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #1c1c1c;
+  background: var(--scrollbar-thumb);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #333333;
+  background: var(--scrollbar-hover);
 }
 
 /* Firefox */
 html {
   scrollbar-width: thin;
-  scrollbar-color: #1c1c1c transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 
@@ -310,7 +334,7 @@ html {
 .portfolio-background {
   position: relative;
   isolation: isolate;
-  background-color: #090a0c;
+  background-color: var(--page);
 }
 
 .portfolio-background::before {
@@ -322,7 +346,7 @@ html {
 
   background-image: radial-gradient(
     circle,
-    rgb(148 163 184 / 20%) 0.65px,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.65px,
     transparent 0.85px
   );
 
@@ -335,6 +359,16 @@ html {
   );
 }
 
+html {
+  background-color: var(--page);
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--page);
+}
 
 /* ========================================
    Blog typography
@@ -352,8 +386,9 @@ html {
 ======================================== */
 
 .blog-content pre {
-  background-color: #111318;
-  border: 1px solid #27272a;
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
   border-radius: 12px;
 
   padding: 1.25rem;
@@ -369,9 +404,8 @@ html {
 ======================================== */
 
 .blog-content :not(pre) > code {
-  background-color: rgb(16 185 129 / 8%);
-  color: #6ee7b7;
-
+  background-color: rgb(16 185 129 / 0.08);
+  color: #047857;
   padding: 0.15rem 0.35rem;
   border-radius: 4px;
 
