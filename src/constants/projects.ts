@@ -25,6 +25,17 @@ export const projects: Project[] = [
       "Integrated Redis caching to improve API performance.",
       "Implemented image storage using AWS S3 and CloudFront.",
     ],
+    caseStudy: {
+      title: "Designing the recipe search",
+      description:
+        "I built the recipe search with filters, sorting, and cursor-based pagination. A numbered list would make it easy to jump straight to page five. I chose cursors because the main browsing flow is moving through one set of results at a time. The API returns a batch of recipes and a cursor for the next batch, so the interface can load more results without requesting the whole list.",
+      screenshot: {
+        src: "/images/recipe-project.webp",
+        alt: "Everyday Flavours recipe discovery interface",
+        width: 2048,
+        height: 1156,
+      },
+    },
     demoUrl: "https://everyday-flavours.vercel.app/",
     githubUrl: "https://github.com/MinThantMaung/Food-recipe",
     featured: true,
@@ -53,6 +64,11 @@ export const projects: Project[] = [
       "Implemented or designed role-based access controls for administrators and department managers.",
       "Coordinated technical decisions and supported developers through code reviews and guidance.",
     ],
+    caseStudy: {
+      title: "My role in the budget approval workflow",
+      description:
+        "I helped design how department managers and administrators use the budget approval workflow. I worked on the role-based access design and reusable React components for the workflow screens. This gave the team a shared UI foundation while keeping each role’s permissions distinct.",
+    },
     isPrivate: true,
     featured: true,
   },

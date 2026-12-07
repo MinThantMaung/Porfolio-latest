@@ -12,6 +12,8 @@ type ProjectEntryProps = {
 
 function ProjectEntry({ project, index }: ProjectEntryProps) {
   const { t } = useTranslation();
+  const { caseStudy } = project;
+  const caseStudyKey = `projectData.${project.id}.caseStudy`;
   return (
     <article className="group space-y-4">
       {/* Project number and year */}
@@ -64,6 +66,27 @@ function ProjectEntry({ project, index }: ProjectEntryProps) {
           defaultValue: project.description,
         })}
       </p>
+
+      {caseStudy && (
+        <section className="space-y-3">
+          <h3 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+            {t(`${caseStudyKey}.title`, { defaultValue: caseStudy.title })}
+          </h3>
+          {caseStudy.screenshot && (
+            <img
+              src={caseStudy.screenshot.src}
+              alt={t(`${caseStudyKey}.screenshotAlt`, { defaultValue: caseStudy.screenshot.alt })}
+              width={caseStudy.screenshot.width}
+              height={caseStudy.screenshot.height}
+              decoding="async"
+              className="h-auto w-full rounded-lg border border-zinc-300 dark:border-zinc-800"
+            />
+          )}
+          <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
+            {t(`${caseStudyKey}.description`, { defaultValue: caseStudy.description })}
+          </p>
+        </section>
+      )}
 
       {/* Technical highlights */}
       <div className="space-y-2">
