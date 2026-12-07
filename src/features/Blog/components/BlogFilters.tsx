@@ -35,8 +35,8 @@ export default function BlogFilters({
             "focus-visible:outline-none focus-visible:ring-2",
             "focus-visible:ring-emerald-500/30",
             value === category
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-              : "border-zinc-800 bg-[#141517] text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100",
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
+              : "border-zinc-300 dark:border-zinc-800 bg-surface text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-950 dark:hover:text-zinc-100",
           )}
         >
           {category}

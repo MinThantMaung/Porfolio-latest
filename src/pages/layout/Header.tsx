@@ -9,7 +9,7 @@ export default function Header() {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 border-b border-zinc-800/30 bg-[#090a0c]/80
+      className="fixed inset-x-0 top-0 z-50 border-b border-zinc-300/30 dark:border-zinc-800/30 bg-page/80
         backdrop-blur-md transition-colors duration-300"
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center px-5 sm:px-8">

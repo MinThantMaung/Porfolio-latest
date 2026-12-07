@@ -11,19 +11,19 @@ export default function BlogList({ posts }: BlogListProps) {
   if (!posts.length) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-        <div className="flex size-14 items-center justify-center rounded-xl border border-zinc-800 bg-[#141517]">
+        <div className="flex size-14 items-center justify-center rounded-xl border border-zinc-300 dark:border-zinc-800 bg-surface">
           <FileText
             aria-hidden="true"
-            className="size-6 text-zinc-500"
+            className="size-6 text-zinc-600 dark:text-zinc-500"
           />
         </div>
 
         <div className="space-y-1.5">
-          <h3 className="text-base font-medium text-zinc-100">
+          <h3 className="text-base font-medium text-zinc-950 dark:text-zinc-100">
             No articles found
           </h3>
 
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
             Try a different search or category.
           </p>
         </div>
@@ -50,7 +50,7 @@ export default function BlogList({ posts }: BlogListProps) {
     <div className="space-y-10">
       {years.map((year) => (
         <section key={year}>
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-400">
+          <h2 className="text-xl font-semibold tracking-tight text-zinc-600 dark:text-zinc-400">
             {year}
           </h2>
 

@@ -176,6 +176,25 @@
   animation: fade-up 0.8s ease-out both;
 }
 
+@keyframes reveal-theme {
+  from {
+    clip-path: circle(0 at var(--theme-transition-origin));
+  }
+  to {
+    clip-path: circle(var(--theme-transition-radius) at var(--theme-transition-origin));
+  }
+}
+
+.theme-transition::view-transition-old(root),
+.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-transition::view-transition-new(root) {
+  animation: reveal-theme 420ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up {
     animation: none;
@@ -203,24 +222,24 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1c1c1c;
+  background: var(--scrollbar-thumb);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #333333;
+  background: var(--scrollbar-hover);
 }
 
 /* Firefox */
 html {
   scrollbar-width: thin;
-  scrollbar-color: #1c1c1c transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 .portfolio-background {
   position: relative;
   isolation: isolate;
-  background-color: #090a0c;
+  background-color: var(--page);
 }
 
 .portfolio-background::before {
@@ -232,7 +251,7 @@ html {
 
   background-image: radial-gradient(
     circle,
-    rgba(148, 163, 184, 0.2) 0.65px,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.65px,
     transparent 0.85px
   );
 
@@ -246,14 +265,14 @@ html {
 }
 
 html {
-  background-color: #09090b;
+  background-color: var(--page);
   overscroll-behavior-y: none;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background-color: #09090b;
+  background-color: var(--page);
 }
 
 
@@ -268,8 +287,9 @@ body {
 /* Code blocks */
 
 .blog-content pre {
-  background-color: #111318;
-  border: 1px solid #27272a;
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.25rem;
   overflow-x: auto;
@@ -281,7 +301,7 @@ body {
 
 .blog-content :not(pre) > code {
   background-color: rgb(16 185 129 / 0.08);
-  color: #059669;
+  color: #047857;
   padding: 0.15rem 0.35rem;
   border-radius: 4px;
   font-size: 0.875em;

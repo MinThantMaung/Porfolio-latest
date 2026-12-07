@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { navLinks } from "@/constants/navigation";
 import type { NavigationProps } from "@/type/navigation.types";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function MainNavigation({ downloadResume }: NavigationProps) {
   const { t } = useTranslation();
@@ -13,7 +14,7 @@ export default function MainNavigation({ downloadResume }: NavigationProps) {
   const iconClass = "size-[18px] transition-colors duration-200";
 
   const iconLinkClass =
-    "flex items-center justify-center text-zinc-300 transition-colors duration-200 hover:text-zinc-100";
+    "flex items-center justify-center text-zinc-700 dark:text-zinc-300 transition-colors duration-200 hover:text-zinc-950 dark:hover:text-zinc-100";
 
   return (
     <nav
@@ -25,7 +26,7 @@ export default function MainNavigation({ downloadResume }: NavigationProps) {
         <img
           src="/mtm.gif"
           alt="Min Thant Maung"
-          className="h-12 w-auto object-contain"
+          className="h-12 w-auto object-contain invert dark:invert-0"
         />
       </NavLink>
 
@@ -39,8 +40,8 @@ export default function MainNavigation({ downloadResume }: NavigationProps) {
             className={({ isActive }) =>
               `text-sm transition-colors duration-200 ${
                 isActive
-                  ? "font-medium text-zinc-100"
-                  : "text-zinc-300 hover:text-zinc-200"
+                  ? "font-medium text-zinc-950 dark:text-zinc-100"
+                  : "text-zinc-700 dark:text-zinc-300 hover:text-zinc-800 dark:hover:text-zinc-200"
               }`
             }
           >
@@ -49,7 +50,7 @@ export default function MainNavigation({ downloadResume }: NavigationProps) {
         ))}
 
         {/* Divider */}
-        <span className="h-4 w-px bg-zinc-800" />
+        <span className="h-4 w-px bg-zinc-200 dark:bg-zinc-800" />
 
         {/* Social icons */}
         <div className="flex items-center gap-5">
@@ -90,6 +91,7 @@ export default function MainNavigation({ downloadResume }: NavigationProps) {
 
           {/* Language switcher */}
           <LanguageSwitcher />
+          <ThemeToggle />
         </div>
       </div>
     </nav>
